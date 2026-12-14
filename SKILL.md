@@ -1,21 +1,21 @@
 ---
 name: global-stock-data
-description: 美股港股全栈数据工具包（官方源优先）— 十七层架构·50+端点·18数据源·全部零鉴权。在原有行情/K线/技术指标(MA/MACD/RSI/KDJ/布林带)/基本面/资金面/期权/SEC Filing/工具八层之上，新增：CBOE官方期权链(完整希腊字母+IV+0DTE流+异动识别)、FINRA全市场每日空头成交量、SEC EDGAR申报事件流(Form4内部人/8-K/13F机构持仓)、EDGAR全市场横截面筛选、美债收益率曲线/CFTC COT/财报日历；V2.1 新增全球利率汇率层(BIS 38家央行政策利率、欧洲央行汇率/利率/欧元区收益率曲线、纽约联储SOFR/EFFR、美联储H.10汇率/H.6货币存量、美国财政部国债拍卖/联邦债务)，Yahoo K线修复全历史日线与时区并支持日本/台湾/韩国/印度/欧洲等市场代码；V2.2 新增CBOE波动率指数历史与VIX期限结构、FINRA做空余额(每月两期)、SEC Form 4内部人逐笔交易与13F机构持仓解析、台股官方OpenAPI(证交所+柜买中心,可商用)、美国能源信息署EIA原油/天然气价格与库存；V2.3 新增美国宏观层(美国劳工统计局BLS公共API免注册:CPI/核心CPI/非农/失业率/时薪/PPI/JOLTS职位空缺/进口价格/ECI/生产率,附官方发布日程与修订规则,劳工部每周初请/续请失业金)。每个数据源标注合规级别与条款原文。内嵌全部调用代码，自包含零依赖外部文件。适用于美股港股个股分析、全市场筛选、财报解读、期权与0DTE策略、做空数据追踪、内部人交易与13F持仓、SEC文件检索、资金流与机构持仓分析、全球利率汇率与央行政策跟踪、VIX波动率、台股、原油天然气、美国CPI/非农/失业金等宏观数据与发布日程等场景。
+description: 美股港股全栈数据工具包（官方源优先）— 十八层架构·60+端点·28数据源·全部零鉴权。在原有行情/K线/技术指标(MA/MACD/RSI/KDJ/布林带)/基本面/资金面/期权/SEC Filing/工具八层之上，新增：CBOE官方期权链(完整希腊字母+IV+0DTE流+异动识别)、FINRA全市场每日空头成交量、SEC EDGAR申报事件流(Form4内部人/8-K/13F机构持仓)、EDGAR全市场横截面筛选、美债收益率曲线/CFTC COT/财报日历；V2.1 新增全球利率汇率层(BIS 38家央行政策利率、欧洲央行汇率/利率/欧元区收益率曲线、纽约联储SOFR/EFFR、美联储H.10汇率/H.6货币存量、美国财政部国债拍卖/联邦债务)，Yahoo K线修复全历史日线与时区并支持日本/台湾/韩国/印度/欧洲等市场代码；V2.2 新增CBOE波动率指数历史与VIX期限结构、FINRA做空余额(每月两期)、SEC Form 4内部人逐笔交易与13F机构持仓解析、台股官方OpenAPI(证交所+柜买中心,可商用)、美国能源信息署EIA原油/天然气价格与库存；V2.3 新增美国宏观层(美国劳工统计局BLS公共API免注册:CPI/核心CPI/非农/失业率/时薪/PPI/JOLTS职位空缺/进口价格/ECI/生产率,附官方发布日程与修订规则,劳工部每周初请/续请失业金)；V2.4 新增港股/美股/恒指K线的腾讯与同花顺备用源(港股不再只靠Yahoo)、海外股指新浪备用、日英德加等10国国债收益率、SEC交割失败FTD、OpenFIGI代码换算(CUSIP/ISIN/SEDOL换股票代码)、美国资金面层(回购市场、一级交易商持仓、金融压力指数、通胀与GDP即时预测)、IMF航运要道通行量。每个数据源标注合规级别与条款原文。内嵌全部调用代码，自包含零依赖外部文件。适用于美股港股个股分析、全市场筛选、财报解读、期权与0DTE策略、做空数据追踪、内部人交易与13F持仓、SEC文件检索、资金流与机构持仓分析、全球利率汇率与央行政策跟踪、VIX波动率、台股、原油天然气、美国CPI/非农/失业金等宏观数据与发布日程、各国国债收益率、美元流动性与金融压力、通胀/GDP即时预测、航运通道等场景。
 origin: custom
-version: 2.3.0
+version: 2.4.0
 ---
 
 > 📦 项目主页：https://github.com/simonlin1212/global-stock-data — 更新、反馈、支持作者
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# 美股港股全栈数据工具包 V2.3 — 官方源优先
+# 美股港股全栈数据工具包 V2.4 — 官方源优先
 
-十七层数据架构，50+ 个端点，18 个数据源，全部零鉴权，实测可用（2026-07-24 全量回归验证；V2.1 新增与修复部分 2026-10-11 实测；V2.2 新增部分 2026-10-12 实测；V2.3 新增部分 2026-11-02 实测）。层数按「原有八层 + V2.0 五层（CBOE 期权链单算一层）+ V2.1 一层 + V2.2 两层（台股、能源）+ V2.3 一层（美国宏观）」计；V2.2 的波动率指数、做空余额、Form 4 / 13F 解析是原有层里的新小节，不另计层。
+十八层数据架构，60+ 个端点，28 个数据源，全部零鉴权，实测可用（2026-07-24 全量回归验证；V2.1 新增与修复部分 2026-10-11 实测；V2.2 新增部分 2026-10-12 实测；V2.3 新增部分 2026-11-02 实测；V2.4 新增部分 2026-12-14 实测）。层数按「原有八层 + V2.0 五层（CBOE 期权链单算一层）+ V2.1 一层 + V2.2 两层（台股、能源）+ V2.3 一层（美国宏观）+ V2.4 一层（美国资金面）」计；V2.2 的波动率指数、做空余额、Form 4 / 13F 解析，V2.4 的 K 线备用源、国债收益率、交割失败、代码换算、航运要道，都是原有层里的新小节，不另计层。
 
 **V2.0 设计原则：官方源优先。** 新增层的主力数据取自美国政府（SEC EDGAR / Treasury / CFTC）、
 自律组织（FINRA）与交易所（CBOE / Nasdaq）的公开端点；V2.1 再加国际清算银行、欧洲央行、
-美联储、纽约联储四家官方机构；V2.2 再加台湾证交所、柜买中心与美国能源信息署 EIA；V2.3 再加美国劳工部（劳工统计局 BLS + 每周失业金申领）。**每个数据源都标注了合规级别与条款原文**
+美联储、纽约联储四家官方机构；V2.2 再加台湾证交所、柜买中心与美国能源信息署 EIA；V2.3 再加美国劳工部（劳工统计局 BLS + 每周失业金申领）；V2.4 再加日本财务省、英国 / 德国 / 加拿大 / 瑞典四家央行、芝加哥与克利夫兰联储、IMF PortWatch、OpenFIGI，另把同花顺接成 K 线备用源。**每个数据源都标注了合规级别与条款原文**
 （见下方「数据源合规分级」）——"官方"不等于"可自由使用"，各源差异极大。
 
 **本工具只分发代码，不分发、不转售任何市场数据**；数据由使用者自行按各源条款获取。
@@ -30,7 +30,9 @@ version: 2.3.0
 
 K线层（日/周/月/分钟）
 ├── 新浪          → 美股日K (回溯至1984年)
-└── Yahoo chart   → 美股+港股+日本/台湾/韩国/印度/欧洲等 (v8 API, 零crumb, 全历史日线)  [D级]
+├── Yahoo chart   → 美股+港股+日本/台湾/韩国/印度/欧洲等 (v8 API, 零crumb, 全历史日线)  [D级]
+├── 腾讯 / 同花顺  → 港股+美股+恒指/国企/恒生科技 日K备用, 港股不再只靠 Yahoo；同花顺另有分钟线  [C级]
+└── 新浪海外指数   → 台湾加权/海峡时报/富时/DAX/CAC 等 9 个指数日线备用  [C级]
 
 技术指标层（纯计算，零额外依赖）
 └── MA/EMA + MACD + RSI + KDJ + 布林带    基于K线OHLCV，纯Python计算
@@ -109,6 +111,22 @@ SEC Filing层（仅美股）
 ├── 劳工统计局 BLS → CPI/核心CPI/非农/失业率/时薪/PPI/JOLTS/进口价格/ECI/生产率 + 任意序列号  [S级·注明来源与取数日期]
 ├── 劳工统计局 BLS → 官方发布日程(每次发布的日期和美东时间)                                 [S级]
 └── 劳工部 ETA     → 每周初请/续请失业金(1967起)                                             [S级]
+
+━━━ 以下为 V2.4 新增 ━━━
+
+美国资金面与金融条件 ⭐
+├── OFR(财政部)   → 回购市场三个场子的隔夜利率与成交额 + 440 多个短期融资序列 + 金融压力指数   [S级]
+├── 纽约联储      → 一级交易商净持仓(2013起,每周) + GDP 即时预测(每周五)                       [S级]
+├── 克利夫兰联储  → CPI/PCE 即时预测(官方数公布前每个工作日更新)                               [C级·条款未找到]
+└── 芝加哥联储    → 全国金融条件指数 NFCI(1971起,每周)                                         [C级·非商用]
+
+各国国债收益率 ⭐（Layer 13.6）
+└── 日本财务省(1974起) / 英国央行 / 德国央行 [S级] + 加拿大央行 / 瑞典央行转载法荷挪丹芬瑞典 [C级]
+
+其他
+├── SEC 交割失败   → 每半月一份, 2009-07 起, 全市场每日未交割余额 (Layer 9.3)                  [S级]
+├── OpenFIGI       → CUSIP/ISIN/SEDOL 换股票代码, 13F 的 CUSIP 可以这样换 (Layer 8.5)           [S级]
+└── IMF PortWatch  → 霍尔木兹/苏伊士/马六甲等 28 条航运要道每日通过船数 (Layer 15.2)           [C级·条款未核实]
 ```
 
 ---
@@ -119,6 +137,7 @@ SEC Filing层（仅美股）
 |---|---|---|---|
 | 实时/延时报价 | Layer 1 | 新浪 / 腾讯 / 东财 | C |
 | K 线（日/周/月；日本/台湾/韩国/印度/欧洲等换代码后缀） | Layer 2 | 新浪 / Yahoo | C·D |
+| **港股 / 美股 / 恒指 K 线备用（Yahoo 用不了时）、海外股指备用** | **Layer 2.4–2.5** | **腾讯 / 同花顺 / 新浪** ⭐ | C |
 | 技术指标 MA/MACD/RSI/KDJ/布林 | Layer 3 | 本地计算 | — |
 | 财报三表 / 关键指标 / 分析师 / 机构持仓 | Layer 4 | 东财 / Yahoo / EDGAR | C·D·S |
 | 日级资金流 | Layer 5 | 东财 | C |
@@ -146,8 +165,15 @@ SEC Filing层（仅美股）
 | **美国 CPI / 非农 / 失业率 / PPI / JOLTS 等宏观数据** | **Layer 16.1–16.2** | **劳工统计局 BLS** ⭐ | **S** |
 | **CPI、非农等下次什么时候发布** | **Layer 16.3** | **劳工统计局 BLS** ⭐ | **S** |
 | **每周初请 / 续请失业金** | **Layer 16.4** | **劳工部 ETA** ⭐ | **S** |
+| **日 / 英 / 德 / 加 / 法 / 荷 / 北欧国债收益率** | **Layer 13.6** | **各国财政部 / 央行** ⭐ | **S**·C |
+| **回购市场利率与成交额 / 一级交易商持仓** | **Layer 17.1** | **OFR / 纽约联储** ⭐ | **S** |
+| **金融压力指数 / 金融条件指数 NFCI** | **Layer 17.2** | **OFR / 芝加哥联储** ⭐ | **S**·C |
+| **CPI / PCE / GDP 公布前的即时预测** | **Layer 17.3** | **克利夫兰联储 / 纽约联储** ⭐ | C·**S** |
+| **交割失败 FTD** | **Layer 9.3** | **SEC** ⭐ | **S** |
+| **CUSIP / ISIN / SEDOL 换股票代码** | **Layer 8.5** | **OpenFIGI** ⭐ | **S** |
+| **霍尔木兹 / 苏伊士 / 马六甲等航运要道通行量** | **Layer 15.2** | **IMF PortWatch** ⭐ | C |
 
-⭐ = V2.0 / V2.1 / V2.2 / V2.3 新增，且为 yfinance 与多数开源方案不具备的能力。
+⭐ = V2.0 / V2.1 / V2.2 / V2.3 / V2.4 新增，多数是 yfinance 与常见开源方案不具备的能力。
 
 ---
 
@@ -155,7 +181,7 @@ SEC Filing层（仅美股）
 
 > 下表结论来自 **逐家实读各源条款原文**（2026-07-24；V2.1 于 2026-10-11 复核 Yahoo / Nasdaq，
 > 并新读 BIS / ECB / 美联储理事会 / 纽约联储 4 家新增官方源；V2.2 于 2026-10-12 新读台湾证交所 / 柜买中心
-> 使用条款、台湾《政府资料开放授权条款》与 EIA；V2.3 于 2026-11-02 新读美国劳工统计局 BLS 版权页与 API 使用条款、劳工部版权页），除标明「本工具的判断」处外都不是推断。引号内为原文。
+> 使用条款、台湾《政府资料开放授权条款》与 EIA；V2.3 于 2026-11-02 新读美国劳工统计局 BLS 版权页与 API 使用条款、劳工部版权页；V2.4 于 2026-12-14 新读 OFR、英国 / 德国 / 加拿大 / 瑞典央行、日本财务省、芝加哥联储、OpenFIGI），除标明「本工具的判断」处外都不是推断。引号内为原文。
 > **各源差异极大，"官方"不等于"可自由使用"。**
 
 ### S 级 — 可自由使用（含商用与再分发；部分要求注明来源）
@@ -172,6 +198,11 @@ SEC Filing层（仅美股）
 | **台湾证交所 / 柜买中心 OpenAPI** | **授权**：本工具用到的 13 个数据集都登记在台湾「政府资料开放平台」，授权方式为《政府资料开放授权条款-第1版》：*「授權使用者不限目的、時間及地域、非專屬、不可撤回、免授權金進行利用」*，但须按条款的「显名声明」**注明来源**，否则视为未取得授权。两家网站条款的知识产权一节写明，经授权给政府资料开放平台的资料 *「不在此限」*，同时要求转载 *「清楚註明資料來源，並確保資料完整性，不得任意增刪」*。**程序下载**：网站条款禁止 *「非依（交易所）同意之方式」* 用自动程序下载；两家的 OpenAPI 说明页都写 *「歡迎各位介接使用」*，证交所的还直接链接上述授权条款——官方开放的程序接口即为其同意的方式（本工具的理解）。⚠️ 柜买中心的 OpenAPI 页没有链接授权条款，平台上登记的多是同一份数据的网页下载地址，归 S 级是**本工具的判断**。两家网页上逐股查历史的接口不在此列，本工具不用 |
 | **美国劳工统计局 BLS** | 版权页（Last Modified August 5, 2016）：*"everything that we publish, both in hard copy and electronically, is in the **public domain**, except for previously copyrighted photographs and illustrations. You are free to use our public domain material without specific permission, although we do ask that you **cite the Bureau of Labor Statistics** as the source."* API 使用条款（Last Modified August 30, 2023）另要求：*"Users of the public API should **cite the date** that data were accessed or retrieved using the API. Users must clearly state that “BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.”"*，*"Users may not modify or falsely represent content accessed through BLS.gov and still cite the source as BLS.gov."*，BLS 徽标不得使用。**硬性限制**：免 key 版每天 25 次请求、每次 25 个序列、10 年；*"If BLS reasonably believes that a user has attempted to exceed or circumvent these limits, that user's access to the API may be permanently or temporarily blocked."* 网站使用政策：*"BLS also reserves the right to block robots that do not contain information that can be used to contact the owner."*（实测不带邮箱的 User-Agent 一律 403，本工具用 `SEC_CONTACT`） |
 | **美国劳工部 ETA**（每周失业金申领） | 劳工部版权页：*"Materials created by the federal government are generally part of the **public domain** and may be used, reproduced and distributed without permission."* 不得以暗示与劳工部有关联或受其认可的方式使用；可注明来源 *"U.S. Department of Labor and/or https://www.dol.gov"* |
+| **OFR 金融研究办公室**（美国财政部下属，按财政部一家计） | 接口页：*"We have provided this open interface for **public use**. This API does not require tokens or registration, so feel free to use it immediately."*；法律声明：*"**No copyright may be claimed** for any work on this website that was created by a federal employee in the course of his or her duties. However, credit is requested if you reproduce or copy any such work."* ⚠️ 库里 `FNYR-` 开头的序列转自纽约联储，对外展示时按纽约联储那条附声明 |
+| **日本财务省** | 网站内容适用《公共数据许可 1.0》：*"Public Data License (Version 1.0; PDL 1.0) … applies unless any rights are indicated"*。须注明来源 ⚠️ PDL 1.0 正文本工具没有取到，归 S 级是**本工具的判断** |
+| **英国央行**（数据库） | *"Reproduction of data in the Database is subject to the terms of the UK **Open Government Licence**, allowing and encouraging free and flexible data reuse."*（部分汇率序列除外，本工具不用） |
+| **德国央行** | *"All publicly available ESCB statistics may be **reused free of charge** on the condition that the source is quoted … and that the statistics (including metadata) are **not modified**."* 注明 *"Source: Deutsche Bundesbank"* |
+| **OpenFIGI**（FIGI 代码） | 条款：FIGI 代码 *"may be freely reproduced, distributed, transmitted, used, modified, built upon, or otherwise exploited **by anyone for any purpose, commercial or non-commercial**"*；随附的证券名称等按 *"AS IS"* 提供、不保证准确。免 key 每分钟 25 次 |
 
 ### B 级 — 数据文件系主动公开，但站点条款含限制
 
@@ -185,17 +216,22 @@ SEC Filing层（仅美股）
 | 源 | 依据（原文） |
 |---|---|
 | **CBOE**（期权链 6.1 + 波动率指数 6.3） | Use of Content 政策：使用任何 Cboe Content 须 *"receive **approval in advance** from Cboe"*，并须 *"**execution of a license agreement**"*；政策**不区分**商用/非商用、不区分实时/延时。→ **本工具的 CBOE 期权层仅供个人研究；商业用途或再分发前，须先向 Cboe 申请授权。** |
-| 东财 / 新浪 / 腾讯 | 站点前端接口，未见针对接口的公开授权条款。仅供个人研究，勿用于商业产品或再分发 |
+| 东财 / 新浪 / 腾讯 / 同花顺 | 站点前端接口，未见针对接口的公开授权条款。仅供个人研究，勿用于商业产品或再分发 |
+| **加拿大央行**（基准国债收益率） | 央行网站内容可以署名使用，但这组数据除外：*"Benchmark yield data is **proprietary to CanDeal** and/or its licensors… Commercial use, redistribution, or other reuse is **not authorized** by the Bank"* |
+| **瑞典央行**（转载的各国国债收益率） | 央行的开放数据 *"freely available and may be further used without any special consent"*，须注明来源和日期；但这组国债收益率的来源标的是 Refinitiv，**第三方数据按 C 级处理是本工具的判断** |
+| **芝加哥联储 NFCI** | 转载须署名，且 *"provided that reproduction is **not for the purpose of private and/or commercial gain**"*，其他用途要书面许可 |
+| **克利夫兰联储**（通胀即时预测） | 官网只有隐私政策，没有找到数据使用条款，按「未核实」处理 |
+| **IMF PortWatch** | 数据集的许可指向 IMF 官网条款页，该页面对浏览器和程序都返回 403，没读到原文，按「未核实」处理 |
 
 ### D 级 — 条款禁止未经许可的自动抓取（V2.1 复核后新增此级）
 
 | 源 | 依据（原文） | 本工具里用到它的地方 |
 |---|---|---|
-| **Yahoo Finance** | 条款禁止 *"access or collect data, or attempt to access or collect data, from our Services using **any automated means**, devices, programs, algorithms or methodologies, including but not limited to robots, spiders, scrapers… **for any purpose without our express, prior permission**."* | 美股 K 线备源、**港股 K 线（唯一来源）**、其他市场 K 线、英文关键指标、分析师、机构持仓、期权后备、新闻 |
+| **Yahoo Finance** | 条款禁止 *"access or collect data, or attempt to access or collect data, from our Services using **any automated means**, devices, programs, algorithms or methodologies, including but not limited to robots, spiders, scrapers… **for any purpose without our express, prior permission**."* | 美股 / 港股 K 线（带分红复权收盘；V2.4 起腾讯、同花顺可替代）、**其他市场个股 K 线（唯一来源）**、英文关键指标、分析师、机构持仓、期权后备、新闻 |
 | **Nasdaq** | 条款（Last Updated: May 11, 2026）禁止 *"access or use the Service, or **any process, whether automated or manual**, to capture data or content from the Service… for any reason"*，并禁止未经书面许可把内容用于 *"any other form of data analysis software… including, but not limited to, scraping, data mining"*；授权范围 *"solely for your **personal, non-commercial use**"* | Layer 12 财报日历 `earnings_calendar()` |
 
 > **为什么 D 级保留代码，而 HKEX 直接排除？** 坦白说，两者条款性质相同。区别只在于有没有替代：
-> Yahoo 是本工具港股 K 线、美港以外市场 K 线的唯一来源，Nasdaq 是财报日历唯一免 key 的来源；
+> Yahoo 是本工具美港以外市场个股 K 线的唯一来源（港股 V2.4 起已有腾讯 / 同花顺替代），Nasdaq 是财报日历唯一免 key 的来源；
 > HKEX CCASS 则是可有可无的增量。所以 D 级代码保留、条款原文照贴——
 > **仅供个人学习研究，风险自负，不得商用或再分发；用不用由你按条款自行判断。**
 
@@ -207,7 +243,7 @@ SEC Filing层（仅美股）
 
 ### 给使用者的三条硬规则
 
-1. **商业用途**：只依赖 **S 级**（SEC EDGAR / Treasury / CFTC / 美联储 / 纽约联储 / BIS / ECB / EIA 库存 / 台湾证交所 / 柜买中心 / 美国劳工部 BLS 与 ETA），并按各源要求注明来源。B 级需自行确认，C 级须先取得授权，D 级不得商用。
+1. **商业用途**：只依赖 **S 级**（SEC EDGAR / Treasury / CFTC / 美联储 / 纽约联储 / BIS / ECB / EIA 库存 / 台湾证交所 / 柜买中心 / 美国劳工部 BLS 与 ETA / OFR / 日本财务省 / 英国央行 / 德国央行 / OpenFIGI），并按各源要求注明来源。B 级需自行确认，C 级须先取得授权，D 级不得商用。
 2. **再分发**：本工具**只分发代码，不分发任何市场数据**。你也不应把 B/C/D 级源取得的数据对外分发。
 3. **限速**：所有官方源请求已内置节流（见「官方源统一出口」）。**不要绕过它**——SEC 的 10 req/s 是官方硬上限；BLS 免 key 版每天 25 次，也不要用多个 IP 或进程绕开。
 
@@ -242,7 +278,13 @@ SEC Filing层（仅美股）
 - 用户要看**原油 / 天然气**现货价格或 EIA 每周库存
 - 用户要看**美国 CPI / 核心 CPI、非农、失业率、时薪、PPI、JOLTS 职位空缺、进口价格、ECI、生产率**，或这些数据**下次什么时候发布**、发布后会不会修订
 - 用户要看美国**每周初请 / 续请失业金**人数
-- 关键词：美股、港股、AAPL、苹果、腾讯、00700、TSLA、特斯拉、BABA、阿里巴巴、行情、K线、财报、PE、PB、ROE、分析师、目标价、期权、call、put、SEC、10-K、年报、季报、资金流、主力、机构持仓、新闻、涨幅排名、全市场、筛选、关键指标、MACD、RSI、KDJ、布林带、均线、金叉、死叉、超买、超卖、技术分析、日股、台股、韩股、印度股、欧股、央行、政策利率、加息、降息、SOFR、EFFR、汇率、欧元、日元、收益率曲线、国债拍卖、美债、联邦债务、M2、VIX、恐慌指数、波动率、期限结构、做空余额、空头回补、轧空、内部人、高管减持、Form 4、13F、巴菲特持仓、台积电、台股本益比、月营收、原油、WTI、布伦特、天然气、EIA 库存、美国宏观、CPI、核心CPI、通胀、非农、就业报告、失业率、平均时薪、PPI、JOLTS、职位空缺、初请失业金、续请失业金、ECI、劳动生产率、劳工统计局、BLS、经济数据日历
+- 用户要看**日本 / 英国 / 德国 / 加拿大 / 法国等国的国债收益率**
+- 用户要看**美元流动性**：回购市场利率和成交额、一级交易商持仓、金融压力指数、金融条件指数
+- 用户要看 **CPI / PCE / GDP 公布之前的即时预测**（nowcast）
+- 用户要查**交割失败（FTD）**，或把 **CUSIP / ISIN** 换成股票代码
+- 用户要看**霍尔木兹、苏伊士、巴拿马、马六甲等航道**每天过多少船
+- Yahoo 取不到、被限流，或使用者不想用 D 级来源，需要港股 / 美股 / 恒生指数 K 线的**备用源**
+- 关键词：美股、港股、AAPL、苹果、腾讯、00700、TSLA、特斯拉、BABA、阿里巴巴、行情、K线、财报、PE、PB、ROE、分析师、目标价、期权、call、put、SEC、10-K、年报、季报、资金流、主力、机构持仓、新闻、涨幅排名、全市场、筛选、关键指标、MACD、RSI、KDJ、布林带、均线、金叉、死叉、超买、超卖、技术分析、日股、台股、韩股、印度股、欧股、央行、政策利率、加息、降息、SOFR、EFFR、汇率、欧元、日元、收益率曲线、国债拍卖、美债、联邦债务、M2、VIX、恐慌指数、波动率、期限结构、做空余额、空头回补、轧空、内部人、高管减持、Form 4、13F、巴菲特持仓、台积电、台股本益比、月营收、原油、WTI、布伦特、天然气、EIA 库存、美国宏观、CPI、核心CPI、通胀、非农、就业报告、失业率、平均时薪、PPI、JOLTS、职位空缺、初请失业金、续请失业金、ECI、劳动生产率、劳工统计局、BLS、经济数据日历、恒指、恒生科技、日债、英债、德债、国债收益率、回购、一级交易商、流动性、金融压力、金融条件、NFCI、通胀预测、nowcast、交割失败、FTD、CUSIP、ISIN、FIGI、霍尔木兹、苏伊士、航运
 
 ---
 
@@ -374,7 +416,7 @@ def eastmoney_datacenter(report_name: str, columns: str = "ALL",
 
 ### 官方源统一出口（限流 + UA 声明）— V2.0 新增
 
-V2.0 起新增的 Layer 9–16 全部走这个出口。它负责三件事：**按源限速**、**SEC / BLS User-Agent 声明**、
+V2.0 起新增的 Layer 9–17 全部走这个出口。它负责三件事：**按源限速**、**SEC / BLS User-Agent 声明**、
 **友好错误提示**。V2.3 起传 `data`（表单）或 `json_body` 时改发 POST（BLS 多序列查询、劳工部申领表单要用）。
 
 > ⚠️ **使用前必改**：把 `SEC_CONTACT` 换成你自己的真实姓名与邮箱。
@@ -421,6 +463,13 @@ _LIMITS = {
     "nasdaq.com": _RateLimiter(2),
     "bls.gov": _RateLimiter(2),       # BLS 官方上限 50 次 / 10 秒；免 key 版另有每天 25 次（见 Layer 16）
     "doleta.gov": _RateLimiter(2),
+    "riksbank.se": _RateLimiter(1 / 12.5),    # 瑞典央行免 key 每分钟 5 次
+    "openfigi.com": _RateLimiter(1 / 2.5),    # OpenFIGI 免 key 每分钟 25 次
+    "10jqka.com.cn": _RateLimiter(2),         # 以下几家是网站前端接口，没有公开的频率上限，取保守值
+    "qq.com": _RateLimiter(4),
+    "gtimg.cn": _RateLimiter(4),
+    "sina.com.cn": _RateLimiter(2),
+    "arcgis.com": _RateLimiter(1),
     "_default": _RateLimiter(5),
 }
 
@@ -455,11 +504,12 @@ def _is_object_missing(resp) -> bool:
 
 def official_get(url: str, params: dict = None, headers: dict = None,
                  timeout: int = 30, as_json: bool = False, raw: bool = False,
-                 data: dict = None, json_body: dict = None):
+                 data: dict = None, json_body=None, fixed: bool = False):
     """
     V2.0 官方源统一出口：自动节流 + UA 处理 + 友好错误。
     as_json=True 返回 dict，raw=True 返回 bytes（XML 不声明字符集时用），否则返回 str。
     data / json_body：给了任一个就改发 POST（表单 / JSON），V2.3 新增。
+    fixed=True：地址是固定的（不按日期或代码拼），404 说明接口迁走了，报 RuntimeError 而不是「没数据」，V2.4 新增。
 
     异常语义：资源不存在 → DataNotAvailable（调用方可回退到下一个候选日）；
              配置/限流/网络 → RuntimeError（必须冒泡）。
@@ -486,7 +536,7 @@ def official_get(url: str, params: dict = None, headers: dict = None,
         code = resp.status_code
         low = (resp.text or "")[:4000].lower()
         # ① 正向识别：资源确实不存在（404，或 S3 风格的 403 AccessDenied）
-        if _is_object_missing(resp):
+        if _is_object_missing(resp) and not fixed:
             raise DataNotAvailable(
                 f"HTTP {code} {url[:80]} — 资源不存在（该日无数据/尚未发布）") from e
         # ② SEC 的 UA 未声明（返回 HTML 页，含 Undeclared Automated Tool）
@@ -509,7 +559,12 @@ def official_get(url: str, params: dict = None, headers: dict = None,
         raise RuntimeError(f"HTTP {code} {url[:80]} — {hint}") from e
     except requests.RequestException as e:
         raise RuntimeError(f"请求失败 {url[:80]} — {type(e).__name__}: {e}") from e
-    return r.json() if as_json else (r.content if raw else r.text)
+    if not as_json:
+        return r.content if raw else r.text
+    try:
+        return r.json()
+    except ValueError as e:
+        raise RuntimeError(f"{url[:80]} 返回的不是 JSON：{(r.text or '')[:100]!r}") from e
 
 
 # ── 异常约定（V2.0）──
@@ -802,7 +857,7 @@ def stock_quote_eastmoney(ticker_or_code: str, secid_prefix: int = 105) -> dict:
 
 > ⚠️ **V2.1 修复**：旧版 `range_="max"` 拿到的是季线/月线却标成日线，日期还随使用者电脑时区漂移（在纽约看港股会早一天），周/月线末尾还多出一根只含最新一天的 bar。现已全部修正；周/月/季线改由日线按交易所当地日历合并，详见 CHANGELOG。
 
-> **注意：** 东财 push2his kline/get 端点实测不返回美股/港股数据（2026-05-20 验证），仅支持 A 股。美股/港股 K 线用新浪和 Yahoo。
+> **注意：** 东财 push2his kline/get 端点实测不返回美股/港股数据（2026-05-20 验证），仅支持 A 股。美股/港股 K 线用新浪和 Yahoo，备用见 2.4（腾讯 / 同花顺）。
 
 ```python
 def us_stock_kline_sina(ticker: str, num: int = 120) -> list[dict]:
@@ -1033,9 +1088,10 @@ def stock_kline_yahoo(symbol: str, interval: str = "1d", range_: str = "6mo",
     return result
 ```
 
-### 2.2 港股 K 线 — Yahoo（唯一可用源）
+### 2.2 港股 K 线 — Yahoo（主）+ 腾讯 / 同花顺（备，见 2.4）
 
-港股 K 线只有 Yahoo 一个可用源（新浪港股K线已失效，东财 push2his 不返回港股K线数据）。
+Yahoo 带分红复权收盘 `adj_close`，支持周 / 月 / 分钟线。V2.4 起港股不再只有这一家：Yahoo 取不到，或不想用 D 级来源时，
+用 2.4 的 `stock_kline_tencent()` / `stock_kline_ths()`（新浪港股K线已失效，东财 push2his 不返回港股K线数据）。
 
 ```python
 # 港股 Yahoo K线: 直接调 stock_kline_yahoo("0700.HK")；全部历史 stock_kline_yahoo("0700.HK", range_="max")
@@ -1051,6 +1107,352 @@ def stock_kline_yahoo(symbol: str, interval: str = "1d", range_: str = "6mo",
 
 **实测（2026-10-11，`range_="max"` 日线）**：丰田 7203.T 1999 起 6,851 根 · 台积电 2330.TW 2000 起 · 三星 005930.KS 2000 起 ·
 Reliance RELIANCE.NS 1996 起 · SAP.DE 1998 起 · BHP.AX 1988 起 · 日经 ^N225 1965 起 15,183 根 · 标普 ^GSPC 1927 起 24,811 根。
+
+### 2.4 港股 / 美股 / 恒指 K 线备用 — 腾讯 + 同花顺（C 级 ⭐ V2.4 新增）
+
+两家都是网站前端接口，免注册。代码写法（`0700.HK` / `AAPL` / `^HSI`）和 `stock_kline_yahoo()` 一样，参数不一样：没有 `range_`，用 `start` / `end` 或 `num`；没有周线、月线，要用日线自己合并。
+
+| 入口 | 覆盖 | 最早 | 特点 |
+|---|---|---|---|
+| `stock_kline_tencent(symbol, start, end, num, adjust)` | 港股（含 80700 这类人民币柜台）、美股、恒指 / 国企 / 恒生科技、标普 / 纳指 / 道指 | 港股 1988、多数美股 2007-03、标普 1982 | 日线，可前复权；指数不给成交量 |
+| `stock_kline_ths(symbol, interval, start, end, num, adjust)` | 港股、美股、恒指 / 国企 / 恒生科技（没有美股指数） | AAPL 1980-12-12 上市日、恒指 1986-12-31 | 一次取全历史，带成交额；近 30 天有 1 / 5 / 15 / 30 / 60 分钟线 |
+
+> **默认不复权**：拆股前后价格是断开的（Yahoo 的 `close` 是拆股调整过的，两边直接比会差几倍）。算长期收益率优先用 Yahoo 的 `adj_close`。
+> 复权规矩见函数说明：腾讯港股前复权是等差口径、老股早年会变负数（直接报错）；同花顺美股不处理拆股、港股 ETF / REIT 漏算分红（直接拒绝）。
+
+```python
+import re, requests
+from datetime import date as _date, datetime, timedelta, timezone
+
+# Yahoo 写法的指数 → (腾讯代码, 同花顺代码)；同花顺没有美股指数
+_CN_INDEX = {"^HSI": ("hkHSI", "HSI"), "^HSCE": ("hkHSCEI", "HSCEI"), "HSTECH.HK": ("hkHSTECH", "HS2083"),
+             "^GSPC": ("us.INX", None), "^IXIC": ("us.IXIC", None), "^DJI": ("us.DJI", None)}
+# 腾讯给指数补的假行（休市日照抄前收）。2010 年以前的指数真数据也常没有成交量、四个价相同，不能靠样子认，
+# 下面是 2026-12-14 拿全历史和 Yahoo、同花顺逐日核对出来的港股休市日
+_HK_SHUT = frozenset("""
+    1989-01-02 1989-02-06 1989-02-07 1989-02-08 1989-03-24 1989-03-27 1989-04-05 1989-06-08 1989-06-19
+    1989-08-28 1989-09-15 1989-10-09 1989-12-25 1989-12-26 1990-06-18 1990-08-27 1991-08-26 1992-06-15
+    1992-07-22 1992-08-31 1993-06-24 1994-08-29 1995-06-19 1995-08-28 1996-06-17 1996-08-26 1997-08-18
+    1998-08-17""".split())
+_TENCENT_BARS = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/"
+_THS_BARS = "https://quota-h.10jqka.com.cn/fuyao/common_hq_aggr/quote/v1/single_kline"
+_THS_INTERVALS = {"1d": "day_1", "1m": "min_1", "5m": "min_5", "15m": "min_15", "30m": "min_30", "60m": "min_60"}
+
+
+def _cn_symbol(symbol: str) -> tuple:
+    """代码写法和 stock_kline_yahoo() 一致：0700.HK / 9988.HK / AAPL / BRK-B / ^HSI。返回 (类别, 代码)"""
+    s = str(symbol).strip().upper()
+    if s in _CN_INDEX:
+        return "index", s
+    m = re.fullmatch(r"(?:HK)?0*(\d{1,5})(?:\.HK)?", s)
+    if m:
+        return "hk", m.group(1).zfill(5)
+    if re.fullmatch(r"[A-Z]{1,6}(?:[.\-][A-Z]{1,2})?", s) and not s.endswith(".HK"):
+        return "us", s.replace("-", ".")
+    raise ValueError(f"{symbol!r} 不认识：港股写 0700.HK，美股写 AAPL / BRK-B，指数只有 {list(_CN_INDEX)}")
+
+
+def _cn_days(start, end) -> tuple:
+    out = []
+    for name, v in (("start", start), ("end", end)):
+        try:
+            out.append(datetime.strptime(str(v), "%Y-%m-%d").date() if v is not None else None)
+        except ValueError:
+            raise ValueError(f"{name} 要写成 YYYY-MM-DD，收到 {v!r}") from None
+    if out[0] and out[1] and out[0] > out[1]:
+        raise ValueError(f"start {start} 晚于 end {end}")
+    return out[0], out[1]
+
+
+def _cn_call(url: str, params: dict = None, body: dict = None) -> dict:
+    """腾讯 / 同花顺前端接口：HTTP 出错、返回的不是 JSON 都抛 RuntimeError，不当成「没数据」"""
+    _limiter_for(url).wait()
+    h = {"User-Agent": UA, "Referer": "https://stock.10jqka.com.cn/" if body else "https://gu.qq.com/"}
+    try:
+        r = requests.post(url, json=body, headers=h, timeout=30) if body \
+            else requests.get(url, params=params, headers=h, timeout=30)
+        r.raise_for_status()
+        j = r.json()
+    except (requests.RequestException, ValueError) as e:
+        raise RuntimeError(f"请求失败 {url[:70]} — {type(e).__name__}: {str(e)[:120]}") from e
+    if not isinstance(j, dict):
+        raise RuntimeError(f"{url[:70]} 返回格式变了：{str(j)[:120]}")
+    return j
+
+
+def _cn_bar(day: str, o, h, l, c, v, amount=None) -> dict:
+    """来源没给的开高低量保留 None，不拿 0 顶替；没有收盘价、不是有限的数、最高价低于最低价就报错"""
+    try:
+        o, h, l, c, v = (None if x is None or x == "" else float(x) for x in (o, h, l, c, v))
+    except (TypeError, ValueError):
+        raise RuntimeError(f"{day} 的 K 线字段不是数字：{(o, h, l, c, v)}") from None
+    if c is None or not all(abs(x) < 1e15 for x in (o, h, l, c, v) if x is not None) \
+            or (h is not None and l is not None and h < l):                          # nan / inf 也过不了
+        raise RuntimeError(f"{day} 的 K 线价格不合理：{(o, h, l, c)}")
+    row = {"date": day, "open": o, "high": h, "low": l, "close": c, "volume": None if v is None else int(v)}
+    if amount is not None:
+        row["amount"] = float(amount)
+    return row
+
+
+def _cn_check_positive(out: list, hint: str) -> list:
+    if any(x[k] is not None and x[k] <= 0 for x in out for k in ("open", "high", "low", "close")):
+        raise RuntimeError(hint)
+    return out
+
+
+def _tencent_us_code(ticker: str) -> str:
+    """美股要带交易所后缀（AAPL.OQ / JPM.N / SPY.AM）。不带后缀时腾讯不报错，只回两根不相干的 K 线，所以先查行情拿全称"""
+    _limiter_for("qt.gtimg.cn").wait()
+    try:
+        r = requests.get("https://qt.gtimg.cn/q=us" + ticker, headers={"User-Agent": UA}, timeout=15)
+        r.raise_for_status()
+    except requests.RequestException as e:
+        raise RuntimeError(f"腾讯行情请求失败 — {type(e).__name__}: {str(e)[:120]}") from e
+    text = r.content.decode("gbk", "replace").strip()
+    if not text.startswith("v_"):
+        raise RuntimeError(f"腾讯行情返回了认不出的内容：{text[:80]!r}")
+    f = text.split("~")
+    code = f[2].strip() if len(f) > 3 else ""
+    if not re.fullmatch(re.escape(ticker) + r"\.[A-Z]{1,3}", code):
+        raise DataNotAvailable(f"腾讯没有美股 {ticker}（代码不对或已退市）")
+    return code
+
+
+def stock_kline_tencent(symbol: str, start: str = None, end: str = None, num: int = 120,
+                        adjust: str = "") -> list[dict]:
+    """
+    腾讯港股 / 美股 / 指数日 K（C 级）。symbol 写法同 stock_kline_yahoo()：0700.HK / AAPL / BRK-B / ^HSI / ^GSPC
+    给 start 就取 [start, end] 全部；不给 start 取 end（默认最新）往前 num 根
+    adjust: "" 不复权（默认，拆股前后价格是断开的）/ "qfq" 前复权；指数只能用 ""
+    返回 [{date, open, high, low, close, volume}]，升序，volume 是股；指数的 volume 一律是 None：
+      来源这一列恒生系前些年是成交量、后来变成成交额，标普和纳指的口径也变过，要成交额用 stock_kline_ths()
+
+    最早日期：汇丰 1988 年，多数美股只到 2007-03-19，标普 500 到 1982 年。没有成交的日子不返回。
+    前复权两地口径不同：美股是等比，和 Yahoo 的 adj_close 对得上，但公司分拆（如 AT&T 2022 年分拆华纳）没算进去；
+    港股是「减去历年分红」的等差口径，老股早年会被减成负数——区间里出现 ≤0 的价格直接报错。算收益率优先用 Yahoo 的 adj_close。
+    美股 2009–2016 年有几十天收盘价和另外两家差 0.2%–2%，看那几年优先用同花顺或新浪。
+    个别交易日来源没有行：多数美股缺 2012-06-29、2014-07-16，港股老股缺 2008-08-06、2008-08-22，道指 2009 年缺二十来天，
+    国企指数 2006-09-26 的价是错的、不返回，另有个别标的零星缺几天。
+    """
+    if adjust not in ("", "qfq"):
+        raise ValueError('adjust 只能是 "" 或 "qfq"（美股后复权腾讯会悄悄给不复权的数，所以不提供）')
+    if not 1 <= int(num) <= 2000:
+        raise ValueError("num 范围 1–2000，更长请给 start")
+    kind, code = _cn_symbol(symbol)
+    if kind == "index" and adjust:
+        raise ValueError("指数没有复权，adjust 请留空")
+    d0, d1 = _cn_days(start, end)
+    d1 = d1 or _date.today() + timedelta(days=1)
+    tcode = _CN_INDEX[code][0] if kind == "index" else ("hk" + code if kind == "hk" else "us" + _tencent_us_code(code))
+
+    def page(a, b, n):
+        path = "kline/kline" if not adjust else f"{kind}fqkline/get"
+        j = _cn_call(_TENCENT_BARS + path, {"param": f"{tcode},day,{a or ''},{b},{n}" + (",qfq" if adjust else "")})
+        data = j.get("data")
+        if j.get("code") != 0:
+            raise RuntimeError(f"腾讯 K 线返回错误：{str(j)[:150]}")
+        box = data.get(tcode) if isinstance(data, dict) else None
+        if not isinstance(box, dict):
+            return []
+        bars = box.get("qfqday") if adjust else box.get("day")
+        if bars is None and adjust:
+            if box.get("day"):     # 有的标的从没分红拆股，也可能是没给复权价：分不清就不冒充
+                raise RuntimeError(f"腾讯没有给 {symbol} 的前复权价（只回了不复权的），请用 adjust=\"\"")
+            bars = []
+        return [_cn_bar(str(x[0]), x[1], x[3], x[4], x[2], x[5]) for x in bars or []]   # 来源顺序是 开 收 高 低 量
+
+    def traded(rows):
+        """去掉腾讯在休市日补的假行：零成交、开高低收全相同（港股台风停市 2023-07-17 等）。
+        指数 2010 年以前只认 _HK_SHUT 里核对过的日子，以后的再加一条「和前一天收盘一样」"""
+        out, prev, us = [], None, kind == "us" or code in ("^GSPC", "^IXIC", "^DJI")
+        for day in sorted(rows):
+            x = rows[day]
+            fake = not x["volume"] and x["high"] == x["low"]
+            if kind == "index":
+                fake = (fake and day >= "2010-01-01" and x["close"] == prev) or (not us and day in _HK_SHUT)
+            # 两行单看认不出：美国劳动节那天给了成交量；国企指数 2006-09-26 开了市，来源却停在前一天收盘（实际跌了 1.9%）
+            if not fake and not (us and day == "2009-09-07") and not (code == "^HSCE" and day == "2006-09-26"):
+                out.append(x)
+            prev = x["close"]
+        return out
+
+    rows = {}
+    if d0 and not adjust:                  # 一次最多 2000 根，按 5 年一段取；提前 15 天，第一天才有前收可比
+        a = d0 - timedelta(days=15)
+        while a <= d1:
+            b = min(_date(a.year + 4, 12, 31), d1)
+            rows.update({x["date"]: x for x in page(a, b, 2000) if str(a) <= x["date"] <= str(b)})
+            a = b + timedelta(days=1)
+    else:                                  # 从 end 往回翻，去掉假行后还不够就接着翻。复权接口不理 start，一次 640 根
+        b, step = d1, 640 if adjust else min(int(num) + 10, 2000)
+        while True:
+            raw = page(None, b, step)          # 是不是翻到头了，看来源给了几根，不看裁剪后剩几根
+            got = [x for x in raw if x["date"] <= str(b)]
+            rows.update({x["date"]: x for x in got})
+            first = min((x["date"] for x in got), default=None)
+            if len(raw) < step or first is None or (d0 and first <= str(d0)) or (not d0 and len(traded(rows)) > int(num)):
+                break
+            b = datetime.strptime(first, "%Y-%m-%d").date() - timedelta(days=1)
+    out = [x for x in traded(rows) if not d0 or x["date"] >= str(d0)]
+    if d0 is None:
+        out = out[-int(num):]
+    if kind == "index":
+        out = [dict(x, volume=None) for x in out]
+    if not out:
+        raise DataNotAvailable(f"腾讯没有 {symbol} 在该区间的日 K（代码不对、未上市，或早于来源起点）")
+    return _cn_check_positive(out, f"{symbol} 的价格出现 ≤0（前复权是等差口径的副作用），请改用 adjust=\"\" 或 Yahoo 的 adj_close")
+
+
+_THS_MARKETS = {"hk": ("177", "180", "178", "179"), "us": ("185", "169", "170"), "index": ("176",)}
+_THS_MARKET_CACHE = {}
+_THS_FIELDS = ["1", "7", "8", "9", "11", "13", "19"]           # 时间 开 高 低 收 量 额
+
+
+def stock_kline_ths(symbol: str, interval: str = "1d", start: str = None, end: str = None,
+                    num: int = 120, adjust: str = "") -> list[dict]:
+    """
+    同花顺港股 / 美股 / 恒生系指数 K 线，带成交额（C 级）。symbol 写法同 stock_kline_yahoo()
+    interval: 1d（全历史）/ 1m / 5m / 15m / 30m / 60m（近期，实测最近 30 天都有；第一根晚于 start 时会再取一次日线核对，
+      那几天其实有成交就报错并写明最早到哪天，没有成交（休市、还没上市、停牌）就照常返回）
+    adjust: "" 不复权 / "qfq" / "hfq"，复权只支持港股个股日线——美股「前复权」没处理拆股、
+      港股 ETF / REIT 漏算分红，这两种直接报错
+    给 start 取 [start, end] 全部，不给取最后 num 根（分钟线只在最近 30 天里取）
+    返回 [{date, open, high, low, close, volume, amount?}]，升序；分钟线 date 是交易所当地时间
+      来源偶尔缺某一天的收盘价（盈富基金 2015-03-19），那天不返回；它的几台服务器里还有的缺 2024-06-12、06-13 两天，
+      同一个请求这次有、下次可能没有。要一天不差，拿腾讯或 Yahoo 的日期核对一遍
+    最早：腾讯 2004-06-16 上市首日起，AAPL 1980-12-12、JPM 1980 起，恒指 1986-12-31 起
+    """
+    if interval not in _THS_INTERVALS:
+        raise ValueError(f"interval 只能是 {list(_THS_INTERVALS)}（周 / 月线请用日线合并）")
+    kind, code = _cn_symbol(symbol)
+    if adjust not in ("", "qfq", "hfq") or (adjust and (kind != "hk" or interval != "1d")):
+        raise ValueError('adjust 只能是 "" / "qfq" / "hfq"，且只有港股日线能复权')
+    if kind == "hk" and code[0] != "0":
+        raise ValueError("同花顺不认 5 位的港股人民币柜台代码（80700 会被截成 8070，返回另一只股票），请用腾讯或 Yahoo")
+    tcode = _CN_INDEX[code][1] if kind == "index" else ("HK" + code[1:] if kind == "hk" else code)
+    if tcode is None:
+        raise ValueError(f"同花顺没有 {symbol}，请用 stock_kline_tencent()")
+    if not 1 <= int(num) <= 20000:
+        raise ValueError("num 范围 1–20000")
+    intraday = interval != "1d"
+    if intraday:
+        try:
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo("America/New_York" if kind == "us" else "Asia/Hong_Kong")
+        except Exception as e:
+            raise RuntimeError("分钟线要按交易所时区换算，请先装 tzdata：pip install tzdata") from e
+    d0, d1 = _cn_days(start, end)
+    d1 = d1 or _date.today() + timedelta(days=1)
+    if d0 is None and intraday:
+        a = d1 - timedelta(days=30)
+    else:
+        a = d0 or _date(1970, 1, 1)
+
+    def ms(d):                                 # 港美股的交易时段都落在同一个 UTC 日期里
+        return int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000)
+
+    key = (kind, tcode)
+    markets = (_THS_MARKET_CACHE[key],) if key in _THS_MARKET_CACHE else _THS_MARKETS[kind]
+    bars = None
+    for market in markets:                     # 一次只能查一个市场：两个市场写进同一个请求会什么都不回
+        j = _cn_call(_THS_BARS, body={
+            "code_list": [{"codes": [tcode], "market": market}],
+            "data_fields": _THS_FIELDS, "trade_class": "intraday",
+            "time_period": _THS_INTERVALS[interval], "trade_date": -1, "begin_time": ms(a),
+            "end_time": ms(d1 + timedelta(days=1)) - 1,
+            "adjust_type": {"": "actual", "qfq": "forward", "hfq": "backward"}[adjust]})
+        data = j.get("data")
+        if j.get("status_code") != 0 or not isinstance(data, dict):
+            raise RuntimeError(f"同花顺 K 线返回错误：{str(j)[:150]}")
+        q = next((x for x in data.get("quote_data") or [] if isinstance(x, dict) and x.get("value")), None)
+        if q:
+            if (str(q.get("code")), str(q.get("market"))) != (tcode, market):    # 认不出的代码会被截短成另一只
+                raise RuntimeError(f"同花顺返回的是 {q.get('market')}:{q.get('code')}，不是 {market}:{tcode}")
+            if q.get("data_fields") != _THS_FIELDS:
+                raise RuntimeError(f"同花顺 K 线的列变了：{q.get('data_fields')}")
+            _THS_MARKET_CACHE[key], bars = market, q["value"]
+            break
+    if bars and adjust and market == "180":    # 实测盈富基金、领展的分红没算全，前复权价偏高
+        raise ValueError(f"{symbol} 是 ETF / REIT，同花顺的复权漏算分红，请用 stock_kline_tencent(adjust=\"qfq\")")
+    if not bars:
+        raise DataNotAvailable(f"同花顺没有 {symbol} 在该区间的 {interval} K 线（代码不对、未上市或超出可取范围）")
+    out = []
+    for x in bars:
+        if x[4] is None:                       # 来源偶尔有缺收盘价的一天，和 Yahoo 一样跳过
+            continue
+        t = datetime.fromtimestamp(x[0] / 1000, timezone.utc)
+        day = t.astimezone(tz).strftime("%Y-%m-%d %H:%M") if intraday else t.strftime("%Y-%m-%d")
+        if out and day <= out[-1]["date"]:
+            raise RuntimeError(f"同花顺 {symbol} 的时间没有递增（{day}），结果不可信")
+        if str(a) <= day[:10] <= str(d1):
+            out.append(_cn_bar(day, x[1], x[2], x[3], x[4], x[5], x[6]))
+    if intraday and d0 and out and out[0]["date"][:10] > str(d0):
+        begin = datetime.strptime(out[0]["date"][:10], "%Y-%m-%d").date()
+        try:                                   # 少的那几天到底有没有成交，拿日线核对
+            missed = [x["date"] for x in stock_kline_ths(symbol, "1d", str(d0), str(begin - timedelta(days=1))) if x["volume"]]
+        except DataNotAvailable:
+            missed = []
+        if missed:
+            raise DataNotAvailable(f"同花顺 {symbol} 的 {interval} 线这次最早只给到 {begin}，但 {missed[0]} 起就有成交"
+                                   "（超出来源深度），请把 start 改到这天之后")
+    if d0 is None:
+        out = out[-int(num):]
+    if not out:
+        raise DataNotAvailable(f"同花顺没有 {symbol} 在该区间的 {interval} K 线")
+    return _cn_check_positive(out, f"{symbol} 的价格出现 ≤0（前复权是等差口径的副作用），请改用 adjust=\"\" 或 \"hfq\"")
+```
+
+**实测（2026-12-14）**：腾讯控股 2004-06-16 上市起 5,500 多个交易日，腾讯和同花顺的收盘价逐日对得上（差 0.2% 以内）；2021-06 起 AAPL、JPM、BRK-B、IMO 的收盘价三家（含 Yahoo）逐日一致（差 0.2% 以内）。
+两家都有个别交易日缺行（22 个标的全历史对过）：腾讯多数美股缺 2012-06-29、2014-07-16，港股老股缺 2008-08-06、08-22，个别标的另缺几天；同花顺有的服务器缺 2024-06-12、06-13。
+腾讯美股 2009–2016 年有几十天和另外两家差 0.2%–2%（AAPL 27 天、JPM 45 天），看那几年用同花顺或新浪。腾讯前复权对 Yahoo `adj_close`：AAPL、JPM、BRK-B、SPY、NVDA 2012 年起 3,756 天全部在 1% 以内，AT&T 因分拆对不上。
+踩过的坑：美股代码不带交易所后缀，腾讯不报错、只回两根不相干的 K 线；港股 80700 同花顺会截成 8070 返回另一只股票；台风停市和美股假日腾讯会补零成交的平线（指数 2010 年以前只去掉逐日核对过的休市日）；腾讯指数的量这一列前些年是成交量、后来是成交额，所以不返回——代码里都处理了。
+
+### 2.5 海外股指日线备用 — 新浪（C 级 ⭐ V2.4 新增）
+
+Yahoo 取不到时的备用，最近约 1,000 个交易日。只收逐日和 Yahoo 对过的 9 个指数；日经、韩国、印度、澳洲等新浪会在休市日塞进假 K 线，所以不提供。
+
+```python
+import requests
+
+# Yahoo 写法 → 新浪代码。只收逐日和 Yahoo 对得上的 9 个：日经、KOSPI、印度、澳洲等新浪会在休市日塞进假 K 线
+# （连最高价低于最低价的都有），没有办法可靠剔除，所以不提供
+_SINA_INDEX = {"^TWII": "TWJQ", "^STI": "STI", "^FTSE": "UKX", "^GDAXI": "DAX", "^FCHI": "CAC", "FTSEMIB.MI": "FTSEMIB",
+               "^AEX": "AEX", "^SSMI": "SWI20", "^GSPTSE": "GSPTSE"}
+
+
+def world_index_sina(symbol: str, num: int = 120) -> list[dict]:
+    """
+    新浪海外股指日线（C 级），Yahoo 用不了时的备用。symbol 用 Yahoo 写法：^TWII 台湾加权 / ^STI 新加坡 /
+    ^FTSE / ^GDAXI / ^FCHI / FTSEMIB.MI / ^AEX / ^SSMI / ^GSPTSE。最多最近 1000 个交易日（约 4 年）
+    返回 [{date, open, high, low, close}]，升序；不返回成交量：来源大多写 0，分不清是没有还是真为零
+    ⚠️ 每个指数约 1,000 天里有 1~3 天停在盘中价，收盘差 0.3%~3%（2025-10-06 的 AEX、CAC、SMI 等），没有办法从数据本身认出来；
+    算收益率前请和 Yahoo 或交易所核对
+    """
+    key = str(symbol).strip().upper()
+    if key not in _SINA_INDEX:
+        raise ValueError(f"只支持 {sorted(_SINA_INDEX)}；美股和恒生指数用 stock_kline_tencent()")
+    if not 1 <= int(num) <= 1000:
+        raise ValueError("num 范围 1–1000")
+    _limiter_for("sina.com.cn").wait()
+    try:
+        r = requests.get("https://gi.finance.sina.com.cn/hq/daily", params={"symbol": _SINA_INDEX[key], "num": 1000},
+                         headers={"User-Agent": UA, "Referer": "https://finance.sina.com.cn/"}, timeout=20)
+        r.raise_for_status()
+        rows = r.json()["result"]["data"]
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        raise RuntimeError(f"新浪指数接口出错 — {type(e).__name__}: {str(e)[:120]}") from e
+    if not rows:
+        raise DataNotAvailable(f"新浪没有 {symbol}")
+    out = {}
+    for x in rows:
+        bar = _cn_bar(x["d"], x["o"], x["h"], x["l"], x["c"], 0)
+        bar.pop("volume")
+        out[bar["date"]] = bar
+    return [out[k] for k in sorted(out)][-int(num):]
+```
+
+**实测（2026-12-14）**：9 个指数各约 1,000 天与 Yahoo 比，收盘差 0.3% 以上的每个最多 3 天（多为 2025-10-06 这类新浪停在盘中价的日子）。
 
 ---
 
@@ -2242,11 +2644,55 @@ def market_stock_list(market: str = "us_nasdaq", sort_field: str = "f3",
     return {"total": total, "stocks": stocks}
 ```
 
+### 8.5 证券代码换算 — OpenFIGI（S 级 ⭐ V2.4 新增）
+
+用 CUSIP、ISIN、SEDOL 查股票代码、名称和 FIGI（反过来查不了：返回里没有 CUSIP、ISIN），免注册每分钟 25 次。13F 持仓（10.4）和交割失败（9.3）都带 CUSIP，用它换成代码。
+
+```python
+# 依赖「官方源统一出口」的 official_get
+
+def map_security_ids(values, id_type: str = "TICKER", exchange: str = None) -> dict:
+    """
+    OpenFIGI 证券代码换算：CUSIP / ISIN / SEDOL / 股票代码 / FIGI → FIGI、股票代码、名称、类型。只能往这个方向换，
+    返回里没有 CUSIP / ISIN / SEDOL。（S 级：官方开放的是 FIGI 代码本身，名称等按原样提供、不保证准确）
+    values: 一个或多个代码（最多 100 个）；id_type: TICKER / CUSIP / ISIN / SEDOL / FIGI
+    exchange: 彭博交易所代码，如 US（美股合并）/ HK / LN / JT；不填会返回全球每个上市地，一只股票可能几十条
+    返回 {输入: [{figi, name, ticker, exchCode, securityType, marketSector, compositeFIGI, shareClassFIGI}]}，查不到的是 []
+
+    典型用法：13F 和交割失败文件只有 CUSIP，用它换成股票代码。免 key 限制：每分钟 25 次、每次 10 个，超过 10 个自动拆开
+    """
+    kinds = {"TICKER": "TICKER", "CUSIP": "ID_CUSIP", "ISIN": "ID_ISIN", "SEDOL": "ID_SEDOL", "FIGI": "ID_BB_GLOBAL"}
+    kind = kinds.get(str(id_type).upper())
+    if not kind:
+        raise ValueError(f"id_type 只能是 {list(kinds)}")
+    values = [values] if isinstance(values, (str, int)) else list(values)
+    values = list(dict.fromkeys(str(v).strip().upper() for v in values))
+    if not values or not all(values) or len(values) > 100:
+        raise ValueError("values 要有 1–100 个非空代码")
+    keep = ("figi", "name", "ticker", "exchCode", "securityType", "marketSector", "compositeFIGI", "shareClassFIGI")
+    out = {}
+    for i in range(0, len(values), 10):
+        part = values[i:i + 10]
+        jobs = [dict({"idType": kind, "idValue": v}, **({"exchCode": exchange} if exchange else {})) for v in part]
+        res = official_get("https://api.openfigi.com/v3/mapping", json_body=jobs, as_json=True, fixed=True)
+        if not isinstance(res, list) or len(res) != len(part):
+            raise RuntimeError(f"OpenFIGI 返回条数不对：要 {len(part)} 条，得到 {str(res)[:120]}")
+        for v, x in zip(part, res):
+            if x.get("error"):
+                raise RuntimeError(f"OpenFIGI 拒绝 {v!r}：{x['error']}")
+            if not x.get("data") and x.get("warning") != "No identifier found.":      # 查不到时官方就是这么写的
+                raise RuntimeError(f"OpenFIGI 对 {v!r} 返回了认不出的内容：{str(x)[:120]}")
+            out[v] = [{k: d.get(k) for k in keep} for d in x.get("data") or []]
+    return out
+```
+
+**实测（2026-12-14）**：`037833100` → AAPL、`67066G104` → NVDA；查不到的 CUSIP 返回空列表；12 个代码自动拆成两次请求。
+
 ---
 
-## Layer 9: 做空层 — FINRA（B 级 ⭐ V2.0 新增 · V2.2 补做空余额 · 仅美股）
+## Layer 9: 做空层 — FINRA（B 级 ⭐ V2.0 新增 · V2.2 补做空余额 · V2.4 补 SEC 交割失败 · 仅美股）
 
-两类数据，A 股都没有对应品类：9.1 每日空头**成交量**（Reg SHO，每个交易日一份）、9.2 做空**余额**（未平仓空头存量，每月两期）。
+三类数据，A 股都没有对应品类：9.1 每日空头**成交量**（Reg SHO，每个交易日一份）、9.2 做空**余额**（未平仓空头存量，每月两期）、9.3 **交割失败**（SEC，S 级，每半月一份）。
 
 > ⚠️ **合规（B 级）**：Reg SHO 每日文件和做空余额双周文件都是 FINRA 主动发布供下载的数据文件，直接下载属常规用法；
 > 但其站点条款禁止批量爬取页面，且声明数据为 non-commercial use。**商用前请自行向 FINRA 确认。**
@@ -2516,11 +2962,93 @@ def short_interest_ranking(snapshot: dict, by: str = "days_to_cover",
 
 **实测（2026-10-12）**：最新一期结算日 2026-09-15，22,595 只（OTC 9,559 / NNM 3,862 / NYSE 2,907 / ARCA 2,710 / SC 1,654 / BZX 1,597 / AMEX 306）。AAPL 做空余额 1.29 亿股、回补天数 2.85；空头股数最多的是 NVDA（2.94 亿股）；`short_interest("BRK.B")` 按 BRKB 查到。单只取 4 期约 20 秒。结算日遇假日自动往前找（2024-01-15 马丁路德金日 → 01-12 的文件）。2017-12-29 的文件含 17 只 OTCBB，排行默认和 OTC 一起去掉。
 
+### 9.3 交割失败 Fails-to-Deliver — SEC（S 级 ⭐ V2.4 新增）
+
+到了交割日还没交出来的股数，SEC 每半个月发一份全市场文件（2009-07 起）。常和做空余额一起看，判断一只股票是不是很难借到。
+
+> ⚠️ SEC 说明页原文：*"Fails to deliver on a given day are a **cumulative number** of all fails outstanding until that day… The figure is **not a daily amount** of fails"*。每天的数不能相加；某天没有记录就是余额为 0。
+
+```python
+import io, re, zipfile
+# 依赖「官方源统一出口」的 official_get / assert_us_ticker（SEC 要求先填 SEC_CONTACT）
+
+
+def fails_to_deliver(tickers=None, period: str = None, min_shares: int = 0) -> list[dict]:
+    """
+    SEC 交割失败（Fails-to-Deliver，S 级）：到了交割日还没交出来的股数，一个文件半个月
+    tickers: 一个或多个代码；不填返回全市场（约 5 万行），可用 min_shares 过滤
+    period: "2026-11a" 上半月 / "2026-11b" 下半月（2009-07 起）；不填取最新一期
+    返回 [{date, ticker, cusip, name, fails, price, period}]，日期升序；一行都没有时抛 DataNotAvailable 并说明是哪种没有
+
+    ⚠️ fails 是「截至当天还没交割的累计余额」，不是当天新增，不能把每天相加；那天没有记录 = 余额为 0。
+    ⚠️ 上半月的数月底才发、下半月的数次月 15 日前后发，回放历史时按发布时间对齐。
+    ⚠️ price 是前一交易日收盘价，来源写 "." 的给 None。交割失败不等于违规裸卖空（SEC 原话大意：多空都可能造成）。
+    """
+    if period is not None and not re.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])[ab]", str(period)):
+        raise ValueError('period 写成 "2026-11a"（上半月）或 "2026-11b"（下半月）')
+    if period is not None and str(period) < "2009-07":
+        raise ValueError("半月一期的文件从 2009-07a 开始（更早是另一种格式，本工具不接）")
+    want = None
+    if tickers is not None:
+        want = {assert_us_ticker(t).replace("-", "").replace(".", "")
+                for t in ([tickers] if isinstance(tickers, str) else tickers)}
+        if not want:
+            raise ValueError("tickers 是空的")
+    # 文件换过四个目录、个别文件名还带后缀，所以先从官方目录页找地址，不自己拼
+    page = official_get("https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data", fixed=True)
+    files = {f"{y}-{m}{h}": u for u, y, m, h in
+             re.findall(r'href="(/files/[^"]*cnsfails(\d{4})(\d{2})([ab])[^"/]*\.zip)"', page)}
+    if len(files) < 200:
+        raise RuntimeError(f"SEC 交割失败的目录页改版了（只认出 {len(files)} 个文件）")
+    p = str(period) if period else max(files)
+    if p not in files:
+        raise DataNotAvailable(f"SEC 没有 {p} 这一期（目前最新是 {max(files)}）")
+    blob = official_get("https://www.sec.gov" + files[p], raw=True, timeout=60, fixed=True)
+    try:
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            lines = z.read(z.namelist()[0]).decode("latin-1").splitlines()
+    except (zipfile.BadZipFile, IndexError) as e:
+        raise RuntimeError(f"SEC {p} 的文件不是有效的 zip") from e
+    if not lines or not lines[0].startswith("SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY"):
+        raise RuntimeError(f"SEC {p} 的文件格式变了：{lines[:1]}")
+    rows, days, count, top, total = [], set(), 0, None, None
+    for line in lines[1:]:
+        if not line.strip() or line.startswith("Trailer"):
+            total = re.fullmatch(r"Trailer record count\s+(\d+)\s*", line) or total
+            continue
+        f = line.split("|")
+        if len(f) < 6 or not re.fullmatch(r"\d{8}", f[0]) or not re.fullmatch(r"\d+", f[3].strip()):
+            raise RuntimeError(f"SEC {p} 的文件里有认不出的一行：{line[:100]!r}")
+        count += 1
+        days.add(f[0])
+        symbol = f[2].strip().upper()        # SEC 写法没有点：BRK.B 是 BRKB
+        if want and symbol.replace(".", "").replace("-", "") not in want:
+            continue
+        top = max(top or 0, int(f[3]))
+        if int(f[3]) < min_shares:
+            continue
+        rows.append({"date": f"{f[0][:4]}-{f[0][4:6]}-{f[0][6:8]}", "ticker": symbol, "cusip": f[1].strip(),
+                     "name": "|".join(f[4:-1]).strip(), "fails": int(f[3]),
+                     "price": None if f[-1].strip() in (".", "") else float(f[-1]), "period": p})
+    if not total or int(total.group(1)) != count:
+        raise RuntimeError(f"SEC {p} 文件尾写的条数是 {total and total.group(1)}，实际读到 {count} 行，文件不完整或格式变了")
+    if not days or {d[:6] for d in days} != {p[:7].replace("-", "")} \
+            or (max(days)[6:] > "16" if p[-1] == "a" else min(days)[6:] < "13"):              # 上半月到 14 日，下半月从 15 日起
+        raise RuntimeError(f"SEC {p} 的文件里是 {min(days, default='')}~{max(days, default='')} 的数据，期次对不上")
+    if not rows and top is not None:
+        raise DataNotAvailable(f"{p} 这一期有记录，但最多只有 {top} 股，都低于 min_shares={min_shares}")
+    if not rows:
+        raise DataNotAvailable(f"{p} 这一期里没有 {sorted(want or [])}（整半个月余额都是 0，或代码不对）")
+    return sorted(rows, key=lambda x: (x["date"], x["ticker"]))
+```
+
+**实测（2026-12-14）**：最新一期 2026-11 上半月 55,717 行，行数和文件尾的记录数一致；GME 11-02 未交割 207,552 股。2009-07、2020-04、2023-08 这几期（文件换过目录、文件名带后缀的）都能取到；BRK-B 按 SEC 的写法 BRKB 匹配。
+
 ---
 
 ## Layer 10: 申报事件流 — SEC EDGAR（S 级 ⭐ V2.0 新增 · V2.2 补 Form 4 / 13F 解析 · 仅美股）
 
-> ✅ **合规（S 级）**：本工具唯一无争议的可商用源。官方明示允许脚本访问、数据免费。
+> ✅ **合规（S 级）**：官方明示允许脚本访问、数据免费。
 > **10 requests/second 是官方硬上限**，且必须声明 User-Agent（已由统一出口处理，记得改 `SEC_CONTACT`）。
 
 ### 10.1 每日申报流（Form 4 内部人 / 8-K / 13F 机构持仓）
@@ -3049,7 +3577,7 @@ def earnings_calendar(date: str = None) -> dict:
 
 ---
 
-## Layer 13: 全球利率 / 汇率 / 央行（S 级 ⭐ V2.1 新增）
+## Layer 13: 全球利率 / 汇率 / 央行（S 级 ⭐ V2.1 新增 · V2.4 补各国国债收益率）
 
 五家官方机构的公开接口，全部免注册、免密钥。政策利率覆盖 38 家仍在更新的央行（含欧元区），汇率有欧元对约 30 种货币、美元对 23 种货币两套。
 
@@ -3063,6 +3591,7 @@ def earnings_calendar(date: str = None) -> dict:
 | `nyfed_rates()` | 纽约联储 | SOFR / EFFR / OBFR / TGCR / BGCR / SOFR 平均与指数 | 工作日 |
 | `fed_data()` | 美联储 | H.10 美元对 23 种货币汇率、H.6 货币存量 M1/M2 | 日 / 月 |
 | `fiscal_data()` | 美国财政部 FiscalData | 国债拍卖结果与日程、联邦债务、国债平均利率、财政部记账汇率 | 日 / 月 / 季 |
+| `gov_bond_yields()`（13.6，V2.4） | 日本财务省 / 英国、德国、加拿大、瑞典央行 | 10 个国家的国债收益率 | 工作日 |
 
 > **合规（各源条款原文见顶部「数据源合规分级」）**：BIS、ECB、美联储理事会要求注明来源；
 > ECB 还要求「不得改动数据」；纽约联储的参考利率对外展示或分发时，**必须附上它规定的声明**（原文见合规分级）。
@@ -3464,6 +3993,168 @@ def fiscal_data(dataset: str = "debt", filters: str = None, limit: int = 20,
 - 财政部：10-08 联邦债务 40.31 万亿美元；09-30 国库券平均利率 3.870%；10-07 拍卖 9 年 10 个月期票据中标 5.300%、投标倍数 2.77；10-13 至 10-22 共 11 场待拍卖
 - 出错路径：代码不存在 → `DataNotAvailable`；参数格式不对 → `ValueError`；FiscalData 过滤字段写错 → `RuntimeError` 带官方报错原文
 
+### 13.6 各国国债收益率（V2.4 新增）
+
+美国用 Layer 12 的 `treasury_yield_curve()`，欧元区整体用 `ecb_yield_curve()`，这里补上单个国家。
+
+| 国家 | 来源 | 期限 | 起点 | 级别 |
+|---|---|---|---|---|
+| JP 日本 | 财务省 | 1–10、15、20、25、30、40 年 | 1974-09（1–9 年；10 年 1986-07 起，更长的更晚） | **S** |
+| UK 英国 | 英国央行 | 5 / 10 / 20 年平价收益率 | 1993-11（20 年 2000 年起） | **S** |
+| DE 德国 | 德国央行 | 1 / 2 / 5 / 10 / 20 / 30 年（Svensson 曲线） | 1997-08 | **S** |
+| CA 加拿大 | 加拿大央行 | 2 / 3 / 5 / 7 / 10 年、长期 | 2001 | C（数据归 CanDeal） |
+| SE FR NL NO DK FI | 瑞典央行转载 | 瑞典 2 / 5 / 7 / 10 年，法、荷 5 / 10 年，其余 10 年 | 各不相同 | C（数据来自 Refinitiv） |
+
+```python
+import csv, io, re
+from datetime import date as _date, datetime, timedelta
+# 依赖「官方源统一出口」的 official_get、Layer 13 开头的 _check_range / _PERIOD_D
+
+# 瑞典央行转载的他国基准国债收益率（路孚特数据）：国家 → 有的期限
+_RIKS_BONDS = {"SE": ("2Y", "5Y", "7Y", "10Y"), "FR": ("5Y", "10Y"), "NL": ("5Y", "10Y"),
+               "NO": ("10Y",), "DK": ("10Y",), "FI": ("10Y",)}
+
+
+def _cell(x):
+    """数字；各来源表示「没有」的写法给 None；别的内容说明文件变了，报错而不是悄悄当成空"""
+    x = "" if x is None else str(x).strip()
+    if x in ("", "NaN", "nan", "ND", "NA", "null", ".", "-", "*"):
+        return None
+    try:
+        v = float(x)
+    except ValueError:
+        v = float("inf")
+    if not abs(v) < 1e300:
+        raise RuntimeError(f"来源里有认不出的数：{x[:40]!r}")
+    return v
+
+
+def _day(text: str, fmt: str) -> str:
+    try:
+        return datetime.strptime(str(text).strip(), fmt).strftime("%Y-%m-%d")
+    except ValueError:
+        raise RuntimeError(f"来源的日期写法变了：{str(text)[:40]!r}") from None
+
+
+def _csv_rows(url: str, params: dict = None, delimiter: str = ",", need: tuple = ()) -> list[dict]:
+    """取一份官方 CSV，need 里的列缺了就报错。按 UTF-8 解码并去掉开头的 BOM：有的来源不声明字符集，
+    直接用 text 第一列的列名会变乱码"""
+    text = official_get(url, params=params, raw=True, timeout=90, fixed=True).decode("utf-8-sig", "replace")
+    table = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    miss = sorted(set(need) - set(table.fieldnames or []))
+    if miss:
+        raise RuntimeError(f"{url[:70]} 的文件缺列 {miss}（没准备好或改版了）")
+    return list(table)
+
+
+def _keep_rows(rows: list, last: int, start, end) -> list:
+    """按 start / end 或最近 last 行裁剪；start / end 可以只写到年或月。日期不是真实的一天、或同一天出现两次就报错"""
+    seen = {_day(r["date"], "%Y-%m-%d") for r in rows}
+    if len(seen) != len(rows):
+        raise RuntimeError(f"来源里有重复的日期（{len(rows)} 行只有 {len(seen)} 天），结果不可信")
+    rows = sorted((r for r in rows if any(v is not None for k, v in r.items() if k not in ("date", "name"))),
+                  key=lambda r: r["date"])
+    if not rows and not (start or end):
+        raise RuntimeError("来源没有给出任何数，接口可能变了")
+    if start or end:
+        rows = [r for r in rows if (not start or r["date"] >= start) and (not end or r["date"][:len(end)] <= end)]
+    else:
+        rows = rows[-int(last):]
+        if rows and rows[-1]["date"] < (_date.today() - timedelta(days=30)).isoformat():   # 换了地址的旧文件照样能下载
+            raise RuntimeError(f"来源最新只到 {rows[-1]['date']}，可能已停更或换了地址；要看历史请给 start / end")
+    if not rows:
+        raise DataNotAvailable("该区间没有数据")
+    return rows
+
+
+def _jgb_rows(text: str) -> list:
+    lines = list(csv.reader(io.StringIO(text)))
+    head = next((i for i, x in enumerate(lines) if x and x[0] == "Date"), None)
+    if head is None or "10Y" not in lines[head]:
+        raise RuntimeError("日本财务省的文件格式变了（找不到 Date / 10Y 表头）")
+    out = []
+    for r in lines[head + 1:]:
+        if r and re.fullmatch(r"\d{4}/\d{1,2}/\d{1,2}", r[0]):
+            y, m, d = r[0].split("/")
+            if len(r) != len(lines[head]):
+                raise RuntimeError(f"日本财务省 {r[0]} 这一行有 {len(r)} 列，表头是 {len(lines[head])} 列")
+            out.append(dict({"date": f"{y}-{int(m):02d}-{int(d):02d}"},
+                            **{t: _cell(v) for t, v in zip(lines[head][1:], r[1:])}))
+    return out
+
+
+def gov_bond_yields(country: str, last: int = 5, start: str = None, end: str = None) -> list[dict]:
+    """
+    各国国债收益率（%），日频。country:
+      JP 日本  日本财务省，1–40 年共 15 个期限，1974-09 起只有 1–9 年，10 年 1986-07 起，更长的更晚（S 级）
+      UK 英国  英国央行，5 / 10 / 20 年名义平价收益率，1993-11 起（20 年 2000 起，S 级）
+      DE 德国  德国央行，1 / 2 / 5 / 10 / 20 / 30 年，Svensson 曲线，1997-08 起日频（S 级）
+      CA 加拿大 加拿大央行，2 / 3 / 5 / 7 / 10 年和长期，2001 起（C 级：数据归 CanDeal，商用要另行授权）
+      SE FR NL NO DK FI 瑞典央行转载的基准国债（C 级：数据来自路孚特）；每个期限一次请求、免 key 每分钟 5 次，会慢
+    last 取最近 N 个有数的交易日；给 start / end（YYYY / YYYY-MM / YYYY-MM-DD）就按区间取
+    返回 [{date, "10Y": …}]，升序，没有报价的期限是 None。各国算法不同（平价、零息曲线、基准券），别直接拿来算精确利差。
+    美国用 Layer 12 的 treasury_yield_curve()，欧元区整体用 13.2 的 ecb_yield_curve()
+    """
+    c = {"GB": "UK"}.get(str(country).upper(), str(country).upper())
+    if c not in ("JP", "UK", "DE", "CA") and c not in _RIKS_BONDS:
+        raise ValueError(f"country 只能是 JP / UK / DE / CA / {' / '.join(_RIKS_BONDS)}，收到 {country!r}")
+    start, end = _check_range(start, end, _PERIOD_D)
+    if not 1 <= int(last) <= 20000:
+        raise ValueError("last 范围 1–20000")
+    today = _date.today()
+    pad = lambda s, tail: s + tail[len(s) - 10:] if len(s) < 10 else s
+    lo = pad(start, "0000-01-01") if start else (None if end else (today - timedelta(days=int(last) * 2 + 15)).isoformat())
+    if lo:                                 # 整段都没有数时，有的央行回空白、有的回网页，所以至少带上最近 20 天，再自己裁
+        lo = min(lo, (today - timedelta(days=20)).isoformat())
+    if c == "JP":
+        base = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+        rows = _jgb_rows(official_get(base + "jgbcme.csv", fixed=True))                      # 当月
+        first = min((r["date"] for r in rows), default="9999")
+        if (lo is None or lo < first) if (start or end) else len(rows) < int(last):
+            rows += _jgb_rows(official_get(base + "historical/jgbcme_all.csv", timeout=60, fixed=True))      # 到上月底，1.2 MB
+        rows = list({r["date"]: r for r in rows}.values())
+    elif c == "UK":
+        fmt = lambda s: datetime.strptime(s, "%Y-%m-%d").strftime("%d/%b/%Y")
+        codes = {"IUDSNPY": "5Y", "IUDMNPY": "10Y", "IUDLNPY": "20Y"}
+        got = _csv_rows("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp", {
+            "csv.x": "yes", "Datefrom": fmt(lo or "1993-01-01"), "Dateto": "now", "SeriesCodes": ",".join(codes),
+            "CSVF": "TN", "UsingCodes": "Y", "VPD": "Y", "VFD": "N"}, need=("DATE", *codes))
+        rows = [dict({"date": _day(r["DATE"], "%d %b %Y")}, **{t: _cell(r[k]) for k, t in codes.items()}) for r in got]
+    elif c == "DE":
+        tenors = ("01", "02", "05", "10", "20", "30")
+        pivot = {}
+        for r in _csv_rows("https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604."
+                           + "+".join(f"R{t}XX" for t in tenors) + ".R.A.A._Z._Z.A",
+                           dict({"format": "sdmx_csv"}, **({"startPeriod": lo} if lo else {})), ";",
+                           need=("TIME_PERIOD", "OBS_VALUE", "BBK_SEIS_MATURITY")):
+            if r.get("TIME_PERIOD"):         # 休市日写 "."
+                row = pivot.setdefault(r["TIME_PERIOD"], dict({"date": r["TIME_PERIOD"]},
+                                                              **{f"{int(t)}Y": None for t in tenors}))
+                row[f"{int(r['BBK_SEIS_MATURITY'][1:3])}Y"] = _cell(r["OBS_VALUE"])
+        rows = list(pivot.values())
+    elif c == "CA":
+        j = official_get("https://www.bankofcanada.ca/valet/observations/group/bond_yields_benchmark/json",
+                         params={"start_date": lo or "2001-01-01"}, as_json=True, timeout=60, fixed=True)
+        names = {"2YR": "2Y", "3YR": "3Y", "5YR": "5Y", "7YR": "7Y", "10YR": "10Y", "LONG": "Long"}
+        obs = j.get("observations") or []
+        miss = [k for k in names if not any(f"BD.CDN.{k}.DQ.YLD" in o for o in obs)]
+        if miss:
+            raise RuntimeError(f"加拿大央行没有返回 {miss} 这些期限（序列编号可能变了）")
+        rows = [dict({"date": o["d"]}, **{t: _cell((o.get(f"BD.CDN.{k}.DQ.YLD") or {}).get("v")) for k, t in names.items()})
+                for o in obs]
+    else:
+        pivot = {}
+        for t in _RIKS_BONDS[c]:
+            sid = f"SEGVB{t}C" if c == "SE" else f"{c}GVB{t}"
+            for o in official_get(f"https://api.riksbank.se/swea/v1/Observations/{sid}/{lo or '1980-01-01'}/{today}",
+                                  as_json=True, fixed=True):
+                pivot.setdefault(o["date"], dict({"date": o["date"]}, **{x: None for x in _RIKS_BONDS[c]}))[t] = _cell(o["value"])
+        rows = list(pivot.values())
+    return _keep_rows(rows, last, start, end)
+```
+
+**实测（2026-12-14）**：10 年期——日本 12-11 为 2.586、英国 12-10 为 5.0741、德国 12-11 为 3.20、加拿大 12-10 为 3.59、瑞典 12-11 为 2.867。瑞典央行免 key 每分钟 5 次，取瑞典四个期限约 40 秒。
+
 ---
 
 ## Layer 14: 台股 — 台湾证交所 / 柜买中心 OpenAPI（S 级 ⭐ V2.2 新增）
@@ -3733,6 +4424,57 @@ def energy_inventories() -> dict:
 ```
 
 **实测（2026-10-12）**：WTI 1986-01-02 起 9,517 根，2026-10-06 为 96.24，2020-04-20 为 -36.98；布伦特 1987-05-20 起 9,102 根；Henry Hub 1997-01-07 起 5,702 根。库存：截至 2026-10-02 当周原油 707.1 百万桶（商业 424.1、战略储备 283.0）；天然气 10-08 发布，48 州合计 3,500 Bcf（较前周 +85，比五年均值高 2.0%）。
+
+### 15.2 航运要道通行量 — IMF PortWatch（C 级 ⭐ V2.4 新增）
+
+按船舶定位信号（AIS）估算的每日通过船数和载货量，2019 年起，28 条要道，和原油价格、库存放在一起看。
+
+> ⚠️ 这是**估算**：船关掉定位信号就数不到，战时的海峡尤其会少算。条款页打不开、没核实，只供个人研究。
+
+```python
+# 依赖 Layer 13 的 _check_range / _YMD_ONLY、13.6 的 _cell / _csv_rows / _keep_rows
+
+_CHOKEPOINTS = {                          # 名称 → PortWatch 编号
+    "suez": 1, "panama": 2, "bosporus": 3, "bab_el_mandeb": 4, "malacca": 5, "hormuz": 6, "cape_of_good_hope": 7,
+    "gibraltar": 8, "dover": 9, "oresund": 10, "taiwan": 11, "korea": 12, "tsugaru": 13, "luzon": 14, "lombok": 15,
+    "ombai": 16, "bohai": 17, "torres": 18, "sunda": 19, "makassar": 20, "magellan": 21, "yucatan": 22,
+    "windward": 23, "mona": 24, "balabac": 25, "bering": 26, "mindoro": 27, "kerch": 28}
+
+
+def chokepoint_transits(name: str = "hormuz", last: int = 30, start: str = None, end: str = None) -> list[dict]:
+    """
+    全球 28 条航运要道每天过多少船（IMF PortWatch，按船舶 AIS 信号估算，C 级：条款页打不开、未核实）
+    name: suez 苏伊士 / panama 巴拿马 / hormuz 霍尔木兹 / bab_el_mandeb 曼德 / malacca 马六甲 / cape_of_good_hope 好望角 …
+    返回 [{date, name, total, tanker, container, dry_bulk, general_cargo, roro, capacity, capacity_tanker}]，升序
+      total 等是通过的船数，capacity 是估算的载货量（公吨）。2019 年起，约晚一周更新，最近几天的数以后还会改
+    """
+    key = str(name).strip().lower().replace(" ", "_").replace("-", "_")
+    if key not in _CHOKEPOINTS:
+        raise ValueError(f"name 只能是 {list(_CHOKEPOINTS)}")
+    start, end = _check_range(start, end, _YMD_ONLY)
+    if not 1 <= int(last) <= 5000:
+        raise ValueError("last 范围 1–5000")
+    # 取官方整份下载（约 3 MB，有缓存）。它的查询接口是全世界共用一份每分钟配额，经常整段时间都报 429
+    cols = {"total": "n_total", "tanker": "n_tanker", "container": "n_container", "dry_bulk": "n_dry_bulk",
+            "general_cargo": "n_general_cargo", "roro": "n_roro", "capacity": "capacity", "capacity_tanker": "capacity_tanker"}
+    got = _csv_rows("https://hub.arcgis.com/api/v3/datasets/3da2b9ca97684916b75c4013f95d18ab_0/downloads/data",
+                    {"format": "csv", "spatialRefId": "4326", "where": "1=1"}, need=("date", "portid", *cols.values()))
+    want, rows = f"chokepoint{_CHOKEPOINTS[key]}", []
+    for r in got:
+        if r["portid"] == want:
+            day = r["date"][:10].replace("/", "-")
+            if not _YMD_ONLY.fullmatch(day):
+                raise RuntimeError(f"IMF PortWatch 日期格式变了：{r['date']!r}")
+            rows.append(dict({"date": day, "name": key}, **{
+                k: None if _cell(r[v]) is None else int(_cell(r[v])) for k, v in cols.items()}))
+            if rows[-1]["total"] is None:
+                raise RuntimeError(f"IMF PortWatch {want} 在 {day} 没有总船数，文件可能没准备好")
+    if not rows:
+        raise RuntimeError(f"IMF PortWatch 的文件里没有 {want}（没准备好或改版了）")
+    return _keep_rows(rows, last, start, end)
+```
+
+**实测（2026-12-14）**：数据到 2026-12-06；霍尔木兹当天 2 艘、苏伊士 49 艘；苏伊士 2023-12 到 2024-01 共 62 天齐全。走官方整份下载（约 3 MB），它的查询接口全球共用一份配额，当天一直报 429。
 
 ---
 
@@ -4247,14 +4989,308 @@ API 只给**现在的最新修订值**，不给当时第一次公布的数。用
 
 ---
 
+## Layer 17: 美国资金面与金融条件（S 级为主 ⭐ V2.4 新增）
+
+| 入口 | 来源 | 能拿到什么 | 频率 |
+|---|---|---|---|
+| `us_repo_market(venue)` | OFR | 回购市场隔夜利率与成交额：三方回购 / DVP / GCF | 工作日 |
+| `ofr_series(mnemonic)` / `ofr_search(text)` | OFR | 440 多个短期融资序列：回购、货币基金、一级交易商融资、参考利率、国库券 | 日 / 周 / 月 |
+| `primary_dealer(item)` | 纽约联储 | 一级交易商净持仓：国债、短债、MBS、公司债、机构债、市政债、ABS | 周 |
+| `financial_stress(source)` | OFR / 芝加哥联储 | 金融压力指数（2000 起，日）/ 全国金融条件指数 NFCI（1971 起，周） | 日 / 周 |
+| `inflation_nowcast(kind)` | 克利夫兰联储 | CPI、核心 CPI、PCE、核心 PCE 公布前的估计，附后来公布的官方数 | 工作日 |
+| `gdp_nowcast()` | 纽约联储 | 当季与下季 GDP 预测 | 每周五 |
+
+> **合规**：OFR、纽约联储是 S 级（纽约联储内容转载须注明出处，参考利率须附声明）；芝加哥联储仅限非商用并署名、克利夫兰联储没找到条款，都按 C 级。
+
+### 17.1 回购市场与一级交易商 — OFR + 纽约联储
+
+```python
+import re
+# 依赖 official_get、Layer 13 的 _check_range / _YMD_ONLY、13.6 的 _cell / _day
+
+_OFR_API = "https://data.financialresearch.gov/v1/"
+_REPO_VENUES = {"triparty": "TRI", "dvp": "DVP", "gcf": "GCF"}
+
+
+def ofr_search(text: str) -> list[str]:
+    """在 OFR 短期融资监测库里按编号片段找序列，如 ofr_search("GCF")、ofr_search("MMF")。全库约 440 个"""
+    if not str(text).strip():
+        raise ValueError("text 不能是空的")
+    names = official_get(_OFR_API + "metadata/mnemonics", as_json=True, fixed=True)
+    if not isinstance(names, list) or not names or not all(isinstance(x, str) for x in names):
+        raise RuntimeError(f"OFR 的序列清单格式变了：{str(names)[:120]}")
+    return sorted(x for x in names if str(text).upper() in x.upper())
+
+
+def ofr_series(mnemonic: str, last: int = 10, start: str = None, end: str = None) -> dict:
+    """
+    OFR（美国财政部金融研究办公室）短期融资监测：任意一个序列（S 级，官方写明公开使用、无需注册）
+    返回 {"mnemonic", "name", "notes", "rows": [{date, value}]}，日期升序
+    回购编号读法：REPO-TRI_AR_OO-P = 三方回购 / 平均利率(AR) 或 成交额(TV)、余额(OV) / 隔夜(OO)、全部(TOT) / 初值(P)、终值(F)
+    """
+    start, end = _check_range(start, end, _YMD_ONLY)
+    if not 1 <= int(last) <= 20000:
+        raise ValueError("last 范围 1–20000")
+    q = {"mnemonic": str(mnemonic).strip()}
+    try:
+        meta = official_get(_OFR_API + "metadata/query", params=q, as_json=True, fixed=True)
+    except RuntimeError as e:
+        if "Invalid mnemonic" in str(e):
+            raise DataNotAvailable(f"OFR 没有序列 {mnemonic!r}，可用 ofr_search() 找") from e
+        raise
+    data = official_get(_OFR_API + "series/timeseries", params=dict(
+        q, **({"start_date": start} if start else {}), **({"end_date": end} if end else {})), as_json=True, fixed=True)
+    if not isinstance(data, list) or not all(isinstance(x, list) and len(x) == 2 for x in data):
+        raise RuntimeError(f"OFR {mnemonic} 的数据格式变了：{str(data)[:120]}")
+    days = [_day(x[0], "%Y-%m-%d") for x in data]
+    if len(set(days)) != len(days) or any((start and d < start) or (end and d > end) for d in days):
+        raise RuntimeError(f"OFR {mnemonic} 返回的日期重复或超出了请求区间")
+    rows = sorted(({"date": d, "value": _cell(x[1])} for d, x in zip(days, data) if _cell(x[1]) is not None),
+                  key=lambda r: r["date"])                     # 没成交或保密不公布的是 null，去掉再取最近 last 个
+    rows = rows if start or end else rows[-int(last):]
+    if not rows:
+        raise DataNotAvailable(f"OFR {mnemonic} 在该区间没有数据")
+    info = meta.get("description") or {}
+    return {"mnemonic": meta["mnemonic"], "name": info.get("name"), "notes": info.get("notes"), "rows": rows}
+
+
+def us_repo_market(venue: str = "triparty", last: int = 5, start: str = None, end: str = None) -> list[dict]:
+    """
+    美国回购市场隔夜利率和成交额（OFR，S 级）。venue: triparty 三方回购 / dvp 交割对付款 / gcf 一般担保融资
+    返回 [{date, rate, volume_bn}]：rate 是隔夜加权平均利率 %，volume_bn 是隔夜成交额（十亿美元）；用初值，当天不公布的是 None
+    """
+    v = _REPO_VENUES.get(str(venue).lower())
+    if not v:
+        raise ValueError(f"venue 只能是 {list(_REPO_VENUES)}")
+    got = []
+    for tag in ("AR", "TV"):
+        try:
+            got.append({r["date"]: r["value"] for r in ofr_series(f"REPO-{v}_{tag}_OO-P", last, start, end)["rows"]})
+        except DataNotAvailable as e:
+            if "没有序列" in str(e):
+                raise RuntimeError(f"OFR 的回购编号变了 — {e}") from e
+            got.append({})                 # 这段时间一条没数，另一条照给
+    rates, vol = got
+    days = sorted(set(rates) | set(vol))   # 两条发布有先后，合并后再取最近 last 天
+    if not days:
+        raise DataNotAvailable(f"OFR {venue} 在该区间没有数据")
+    return [{"date": d, "rate": rates.get(d), "volume_bn": round(vol[d] / 1e9, 3) if d in vol else None}
+            for d in (days if start or end else days[-int(last):])]
+
+
+_DEALER = {"treasury": "PDPOSGST-TOT", "tbill": "PDPOSGS-B", "mbs": "PDPOSMBS-TOT", "corporate": "PDPOSCS-TOT",
+           "agency": "PDPOSFGS-TOT", "muni": "PDPOSSMGO-TOT", "abs": "PDPOSABS-TOT"}
+
+
+def primary_dealer(item: str = "treasury", last: int = 8) -> list[dict]:
+    """
+    纽约联储一级交易商净持仓（S 级，每周三为准、约晚一周发布，单位百万美元）。正数 = 净多头
+    item: treasury 国债（不含 TIPS）/ tbill 短债 / mbs / corporate 公司债 / agency / muni 市政债 / abs，
+          或直接写纽约联储的净持仓编号（如 PDPOSGSC-G21 = 21 年以上国债）。只收 PDPOS 开头的净持仓；
+          末尾多一个 C 的是「比上周的变化」，别的开头是交易额、融资，都不是持仓，一律拒绝
+    返回 [{date, item, net_position_mn}]，升序；来源写 "*"（不公布）的给 None
+    """
+    key = _DEALER.get(str(item).lower(), str(item).strip().upper())
+    change = key.endswith("C") and key not in ("PDPOSFGS-C", "PDPOSMBSFGS-C")      # 这两个的 C 是付息债 / 商业地产 MBS
+    if not re.fullmatch(r"PDPOS[A-Z0-9\-]+", key) or change:
+        raise ValueError(f"item 只能是 {list(_DEALER)} 或 PDPOS 开头的净持仓编号（末尾带 C 的是周变化），收到 {item!r}")
+    if not 1 <= int(last) <= 5000:
+        raise ValueError("last 范围 1–5000")
+    j = official_get(f"https://markets.newyorkfed.org/api/pd/get/{key}.json", as_json=True, fixed=True)
+    rows = (j.get("pd") or {}).get("timeseries")
+    if not isinstance(rows, list):
+        raise RuntimeError(f"纽约联储的返回格式变了：{str(j)[:120]}")
+    if not rows:
+        raise DataNotAvailable(f"纽约联储没有 {key}")
+    if any(r.get("keyid") != key for r in rows):
+        raise RuntimeError(f"纽约联储返回的不是 {key}：{[r.get('keyid') for r in rows][:3]}")
+    out = {r["asofdate"]: {"date": r["asofdate"], "item": key, "net_position_mn": _cell(r["value"])} for r in rows}
+    return [out[k] for k in sorted(out)][-int(last):]
+```
+
+### 17.2 金融压力 / 金融条件指数 — OFR + 芝加哥联储
+
+```python
+# 依赖 Layer 13 的 _check_range / _PERIOD_D、13.6 的 _cell / _day / _csv_rows / _keep_rows
+
+_STRESS = {
+    "ofr": ("https://www.financialresearch.gov/financial-stress-index/data/fsi.csv", "Date", "%Y-%m-%d",
+            ("OFR FSI", "Credit", "Equity valuation", "Safe assets", "Funding", "Volatility")),
+    # 官网旧地址 /-/media/publications/nfci/ 还能下载，但停在 2026-04-24，别用
+    "chicago": ("https://api.data.chicagofed.org/NFCI/nfci-data-series-csv.csv", "Friday_of_Week", "%m/%d/%Y",
+                ("NFCI", "ANFCI")),
+}
+
+
+def financial_stress(source: str = "ofr", last: int = 10, start: str = None, end: str = None) -> list[dict]:
+    """
+    美国金融压力 / 金融条件指数
+    source="ofr"     OFR 金融压力指数，工作日更新，2000 起（S 级）。0 = 正常水平，正数 = 压力高于平均；
+                     分项（信用、股票估值、安全资产、融资、波动率）加总等于总指数，另有美国 / 其他发达 / 新兴三个地区分项
+    source="chicago" 芝加哥联储全国金融条件指数 NFCI，每周，1971 起（C 级：非商用转载须署名，其他用途要书面许可）。
+                     正数 = 金融条件比历史平均紧；ANFCI 是剔除经济和通胀影响后的版本
+    返回 [{date, 列名: 数值}]，升序，列名照官方文件。两家指数每次更新都会重算整段历史，回测时这些历史值当时并不知道
+    """
+    if source not in _STRESS:
+        raise ValueError(f"source 只能是 {list(_STRESS)}")
+    start, end = _check_range(start, end, _PERIOD_D)
+    if not 1 <= int(last) <= 20000:
+        raise ValueError("last 范围 1–20000")
+    url, col, fmt, need = _STRESS[source]
+    rows = [dict({"date": _day(r[col], fmt)}, **{k: _cell(v) for k, v in r.items() if k and k != col})
+            for r in _csv_rows(url, need=(col, *need))]
+    return _keep_rows(rows, last, start, end)
+```
+
+### 17.3 通胀与 GDP 即时预测 — 克利夫兰联储 + 纽约联储
+
+官方数公布前就能看到的模型估计。回放历史时，通胀用 `as_of="YYYY-MM-DD"`（只用当天和之前给出的数），GDP 用 `history=True` 取每周的原始预测再按日期截；
+默认返回的是今天看到的样子，过去的期次里已经带着后来公布的官方数，直接拿去回测就是偷看未来。
+
+```python
+import io, re, zipfile
+import xml.etree.ElementTree as ET
+from datetime import date as _date, timedelta
+# 依赖 official_get、Layer 13 的 _check_range / _YMD_ONLY、13.6 的 _cell
+
+_NOWCAST_LINES = {"CPI Inflation": "cpi", "Core CPI Inflation": "core_cpi", "PCE Inflation": "pce",
+                  "Core PCE Inflation": "core_pce"}
+
+
+def inflation_nowcast(kind: str = "month", periods: int = 3, history: bool = False, as_of: str = None) -> list[dict]:
+    """
+    克利夫兰联储通胀即时预测（C 级：官网没有找到数据使用条款）。官方 CPI / PCE 公布之前，每个工作日更新的估计
+    kind: "month" 环比 % / "year" 同比 % / "quarter" 季度年化 %；periods: 最近几期（1–200），2013 年起
+    返回 [{period, date, cpi, core_cpi, pce, core_pce, actual_cpi, actual_core_cpi, actual_pce, actual_core_pce}]
+      每期一行，每个数都是到 date 为止最后一次给出的；date 是这一行里最新那个数的日子。官方数公布后估计停在公布前那次，
+      actual_* 填官方数（没公布是 None）
+    as_of="2026-11-05" 只用当天和之前给出的数，回测用这个；不填就是今天看到的样子，过去的期次里已经带着后来公布的官方数
+    history=True 返回每一天的估计（同一期多行），actual_* 只出现在公布那天
+    """
+    as_of = _check_range(as_of, None, _YMD_ONLY)[0]
+    if kind not in ("month", "year", "quarter"):
+        raise ValueError('kind 只能是 "month" / "year" / "quarter"')
+    if not 1 <= int(periods) <= 200:
+        raise ValueError("periods 范围 1–200")
+    charts = official_get("https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/"
+                          f"nowcast_{kind}.json", as_json=True, timeout=60, fixed=True)
+    out, done = [], 0
+    for c in reversed(charts):                               # 从最新一期往回，凑够 periods 期为止
+        if done == int(periods):
+            break
+        period = str(c["chart"]["subcaption"])
+        labels = [x["label"] for x in c["categories"][0]["category"] if x.get("vline") != "true"]   # vline 是公布日竖线
+        m = re.fullmatch(r"(\d{4})(?:-(\d{1,2})|[:\-]?Q(\d))", period)
+        if not m:
+            raise RuntimeError(f"克利夫兰联储的期次写法变了：{period!r}")
+        base = _date(int(m.group(1)), int(m.group(2) or 3 * int(m.group(3)) - 2), 1)
+        period = f"{base.year}-{base.month:02d}" if m.group(2) else f"{base.year}-Q{m.group(3)}"
+        days = []
+        for x in labels:                                     # 标签只有月 / 日，按「离这一期最近」补年份
+            mm, dd = (int(v) for v in x.split("/"))
+            days.append(min((_date(y, mm, dd) for y in (base.year - 1, base.year, base.year + 1)
+                             if not (mm == 2 and dd == 29 and y % 4)), key=lambda d: abs((d - base).days - 45)))
+        rows = [{"period": period, "date": d.isoformat()} for d in days]
+        for s in c["dataset"]:
+            name = s["seriesname"]
+            key = ("actual_" if name.startswith("Actual ") else "") + _NOWCAST_LINES.get(name.replace("Actual ", "", 1), "?")
+            if key.endswith("?"):
+                raise RuntimeError(f"克利夫兰联储多了没见过的序列：{name!r}")
+            if len(s["data"]) != len(rows) or days != sorted(days):
+                raise RuntimeError(f"克利夫兰联储 {period} 的日期和数据对不上（{len(rows)} 天 / {len(s['data'])} 个数）")
+            for r, v in zip(rows, s["data"]):
+                r[key] = _cell(v.get("value"))
+        keys = [p + k for p in ("", "actual_") for k in _NOWCAST_LINES.values()]
+        rows = [r for r in rows if any(r.get(k) is not None for k in keys) and (not as_of or r["date"] <= as_of)]
+        if not rows:
+            continue
+        done += 1
+        if history:
+            out = [dict({"period": period, "date": r["date"]}, **{k: r.get(k) for k in keys}) for r in rows] + out
+        else:
+            final = {k: next((r[k] for r in reversed(rows) if r.get(k) is not None), None) for k in keys}
+            out.insert(0, dict({"period": period, "date": rows[-1]["date"]}, **final))
+    if not out:
+        raise DataNotAvailable(f"克利夫兰联储在 {as_of} 之前没有任何估计" if as_of else "克利夫兰联储没有返回任何估计")
+    return out
+
+
+def _xlsx_rows(blob: bytes, sheet: str) -> list[dict]:
+    """只用标准库读 xlsx 的一张表，返回 [{列字母: 值}]（数字仍是字符串），省掉 openpyxl 依赖"""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    rid = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        ids = {s.get("name"): s.get(rid) for s in ET.fromstring(z.read("xl/workbook.xml")).iter(ns + "sheet")}
+        if sheet not in ids:
+            raise RuntimeError(f"文件里没有「{sheet}」这张表，只有 {list(ids)}")
+        path = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}[ids[sheet]]
+        shared = ["".join(t.text or "" for t in si.iter(ns + "t"))
+                  for si in ET.fromstring(z.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in z.namelist() else []
+        rows = []
+        for row in ET.fromstring(z.read("xl/" + path.lstrip("/").replace("xl/", "", 1))).iter(ns + "row"):
+            cells = {}
+            for c in row.iter(ns + "c"):
+                v = c.find(ns + "v")
+                if v is not None and v.text is not None:
+                    cells[re.match(r"[A-Z]+", c.get("r")).group()] = shared[int(v.text)] if c.get("t") == "s" else v.text
+            rows.append(cells)
+    return rows
+
+
+def gdp_nowcast(last: int = 8, history: bool = False) -> list[dict]:
+    """
+    纽约联储 GDP 即时预测（S 级；转载按其条款注明出处）：美国实际 GDP 环比折年率 %，每周五更新，2023 一季度起
+    默认返回最近 last 个季度各自最后一次的预测 [{quarter, date, forecast}]，季度升序
+    history=True 返回每周的全部预测（同一季度多行）：季度开始前约 2 个月就有第一次预测，到官方初值发布那周停止
+    """
+    if not 1 <= int(last) <= 200:
+        raise ValueError("last 范围 1–200")
+    blob = official_get("https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/NowCast/"
+                        "Downloads/New-York-Fed-Staff-Nowcast_download_data.xlsx", raw=True, timeout=60, fixed=True)
+    try:
+        rows = _xlsx_rows(blob, "Forecasts By Quarter")
+    except (zipfile.BadZipFile, ET.ParseError, KeyError, IndexError, AttributeError, ValueError) as e:
+        raise RuntimeError(f"纽约联储的 xlsx 读不出来 — {type(e).__name__}: {str(e)[:100]}") from e
+    head = next((i for i, r in enumerate(rows) if str(r.get("A", "")).lower() == "forecast date"), None)
+    if head is None:
+        raise RuntimeError("纽约联储的文件格式变了（找不到 Forecast Date 表头）")
+    cols = {k: v for k, v in rows[head].items() if k != "A"}
+    nth = [int(v[:4]) * 4 + int(v[5]) if re.fullmatch(r"\d{4}Q[1-4]", v) else None for v in cols.values()]
+    if not nth or None in nth or nth != list(range(nth[0], nth[0] + len(nth))):
+        raise RuntimeError(f"纽约联储的季度表头不连续或写法变了：{list(cols.values())[-6:]}")
+    stray = {k for r in rows[head + 1:] for k, v in r.items() if k not in rows[head] and _cell(v) is not None}
+    if stray or any(len(r) > 0 and not r.get("A") for r in rows[head + 1:]):
+        raise RuntimeError(f"纽约联储的文件里有数却没有季度表头或日期：{sorted(stray)[:5]}")
+    out = [{"quarter": f"{q[:4]}-{q[4:]}", "date": (_date(1899, 12, 30) + timedelta(days=int(_cell(r["A"])))).isoformat(),
+            "forecast": round(_cell(r[k]), 4)}
+           for k, q in cols.items() for r in rows[head + 1:] if r.get("A") and _cell(r.get(k)) is not None]
+    quarters = sorted({r["quarter"] for r in out})[-int(last):]
+    if not quarters:
+        raise DataNotAvailable("纽约联储的文件里没有预测值")
+    out = sorted((r for r in out if r["quarter"] in quarters), key=lambda r: (r["quarter"], r["date"]))
+    return out if history else [[r for r in out if r["quarter"] == q][-1] for q in quarters]
+```
+
+**实测（2026-12-14，Python 3.9）**：
+- 回购：DVP 隔夜加权平均 12-10 为 4.17%、成交 3.14 万亿美元；GCF 4.20%；三方回购 12-09 为 3.90%、成交 2.00 万亿美元
+- 一级交易商：国债净多头 12-02 为 4,769.6 亿美元（11-25 为 5,200.3 亿）。官方 90 个 PDPOS 编号里有 45 个末尾多一个 C，是「比上周的变化」，函数会拒绝
+- 金融压力：OFR 12-09 为 -1.728，2008-10-31 为 24.358；NFCI 12-04 当周 -0.422。芝加哥联储官网的旧下载地址还能用，但数据停在 2026-04-24，本工具用新地址，最新值超过 30 天没更新会报错
+- 通胀预测回放：`inflation_nowcast("month", 2, as_of="2026-12-09")` 里 11 月期的估计是 -0.062%，不带 12-10 才公布的官方数
+- 即时预测：2026-12 期 CPI 环比 0.085%（12-11）；2026-11 期最后一次估计 -0.062%、官方公布 -0.083%；GDP 2026Q4 3.00%、2027Q1 2.85%（12-11）
+- 出错路径：编号写错 → `DataNotAvailable`；参数不对 → `ValueError`；接口报错或格式变了 → `RuntimeError`
+
+---
+
 ## 数据源优先级
 
 | 场景 | 第一优先 | 备选 | 说明 |
 |------|---------|------|------|
 | 美股行情 | 新浪 `gb_XXXX` | 腾讯 / 东财 push2 | 新浪有中文名+EPS+PE |
 | 港股行情 | 腾讯 `r_hkXXXXX` | 新浪 / 东财 push2 | 腾讯字段最全(78个) |
-| 美股K线 | 新浪 | Yahoo chart | 新浪回溯至1984年；Yahoo支持多周期 |
-| 港股K线 | Yahoo chart | — | 新浪港股K线已失效；push2his不返回港股K线。⚠️D 级 |
+| 美股K线 | 新浪 | Yahoo chart / 同花顺 / 腾讯（2.4） | 新浪回溯至1984年；Yahoo支持多周期、带复权收盘 |
+| 港股K线 | Yahoo chart | 腾讯 / 同花顺（2.4，C 级） | Yahoo 带复权收盘，⚠️D 级；不想用 D 级就直接用腾讯 |
+| 恒指 / 国企 / 恒生科技 | Yahoo `^HSI` 等 | 腾讯 / 同花顺（2.4） | 同花顺恒指 1986-12-31 起 |
+| 海外股指 | Yahoo | 新浪（2.5） | 新浪只收 9 个指数、约 1,000 天 |
 | 日本/台湾/韩国/印度/欧洲等K线 | Yahoo chart | — | 换代码后缀，见「Yahoo Finance 代码格式」。⚠️D 级 |
 | 财报三表(中文) | 东财 datacenter | — | 中文科目名，按行展开 |
 | 财报三表(结构化) | Yahoo quoteSummary | — | 英文，完整报表结构 |
@@ -4284,6 +5320,13 @@ API 只给**现在的最新修订值**，不给当时第一次公布的数。用
 | **美国 CPI / 非农 / 失业率 / PPI / JOLTS 等** | **劳工统计局 BLS API v1** ⭐ | BLS 官网新闻稿 | 免 key 版每天 25 次，同一请求 1 小时内复用；**S 级可商用，须注明来源与取数日期** |
 | **宏观数据发布日程** | **BLS 官网日程** ⭐ | — | 回放历史按真实发布日对齐，见 16.5 |
 | **每周初请 / 续请失业金** | **劳工部 ETA** ⭐ | 劳工部每周四新闻稿（更快） | 文件比新闻稿晚；**S 级可商用** |
+| **各国国债收益率** | **各国财政部 / 央行**（13.6） ⭐ | ECB 曲线（欧元区整体） | 日英德 **S 级可商用**；加拿大和瑞典央行转载的是 C 级 |
+| **回购市场 / 一级交易商** | **OFR / 纽约联储** ⭐ | — | **S 级可商用** |
+| **金融压力 / 金融条件** | **OFR** ⭐ | 芝加哥联储 NFCI（C 级） | 两家每次更新都会重算历史 |
+| **CPI / GDP 公布前的估计** | **克利夫兰联储 / 纽约联储** ⭐ | — | 模型估计，不是官方数 |
+| **交割失败** | **SEC** ⭐ | — | 半月一份，晚两周到一个月。**S 级可商用** |
+| **CUSIP / ISIN 换代码** | **OpenFIGI** ⭐ | — | 免 key 每分钟 25 次 |
+| **航运要道** | **IMF PortWatch** ⭐ | — | AIS 估算，约晚一周。C 级 |
 | SEC Filing | EDGAR | — | 官方数据，仅美股 |
 | XBRL财务 | EDGAR | — | 503个GAAP指标 |
 | 搜索 | 东财 search | Yahoo search | 东财有 secid 映射 |
@@ -4296,27 +5339,37 @@ API 只给**现在的最新修订值**，不给当时第一次公布的数。用
 
 | 数据源 | 合规级 | 协议 | 鉴权 | 覆盖 |
 |--------|------|------|------|------|
-| **SEC EDGAR** | **S** | HTTPS | 零(需真实UA) | 美股 Filing/XBRL/**每日申报流**/**全文检索**/**全市场横截面**/**Form 4 内部人明细**/**13F 持仓** |
-| **US Treasury** | **S** | HTTPS | 零 | **收益率曲线(1M~30Y)** / **FiscalData 国债拍卖·联邦债务·平均利率** |
+| **SEC EDGAR** | **S** | HTTPS | 零(需真实UA) | 美股 Filing/XBRL/**每日申报流**/**全文检索**/**全市场横截面**/**Form 4 内部人明细**/**13F 持仓**/**交割失败** |
+| **US Treasury**（含 OFR 金融研究办公室） | **S** | HTTPS | 零 | **收益率曲线(1M~30Y)** / **FiscalData 国债拍卖·联邦债务·平均利率** / **OFR 回购市场·金融压力指数** |
 | **CFTC** | **S** | HTTPS | 零 | **COT 持仓报告** |
 | **FINRA** | **B** | HTTPS | 零 | 美股 **每日空头成交量(全市场)** + **做空余额(每月两期)**（商用需自行确认） |
 | **CBOE** | **C** | HTTPS | 零 | 美股 **期权全链+希腊字母+IV+0DTE** + **VIX 等波动率指数历史**（使用需 Cboe 事先授权） |
 | **美联储理事会** | **S** | HTTPS | 零 | **H.10 汇率 / H.6 货币存量**（注明来源） |
-| **纽约联储** | **S** | HTTPS | 零 | **SOFR / EFFR / OBFR / TGCR / BGCR**（展示须附声明） |
+| **纽约联储** | **S** | HTTPS | 零 | **SOFR / EFFR / OBFR / TGCR / BGCR**（展示须附声明）+ **一级交易商持仓** + **GDP 即时预测** |
 | **BIS** | **S** | HTTPS | 零 | **全球央行政策利率**（注明来源） |
 | **欧洲央行 ECB** | **S** | HTTPS | 零 | **欧元汇率 / ECB 利率 / 欧元区收益率曲线**（注明来源、不得改动） |
 | **美国劳工部**（劳工统计局 BLS + 就业与培训局 ETA） | **S** | HTTPS | 零（bls.gov 需真实UA） | **CPI / 非农 / 失业率 / PPI / JOLTS / 进口价格 / ECI / 生产率**（免 key 版每天 25 次）+ **BLS 发布日程** + **每周初请 / 续请失业金**（注明来源与取数日期） |
 | **美国能源信息署 EIA** | **S** / B | HTTPS | 零 | **原油 / 天然气每周库存**（S 级，注明来源与日期）+ WTI / 布伦特 / Henry Hub 现货日价（B 级，转载 Refinitiv） |
 | **台湾证交所 TWSE** | **S** | HTTPS | 零 | **台股上市**最新行情 / 估值 / 月营收 / 基本资料 / 融资融券 / 除权息 / 股利（注明来源） |
 | **柜买中心 TPEx** | **S** | HTTPS | 零 | **台股上柜**最新行情 / 估值 / 月营收 / 基本资料 / 融资融券 / 除权息（注明来源） |
+| **日本财务省** | **S** | HTTPS | 零 | **日本国债收益率 1–40 年**，1974 起（注明来源） |
+| **英国央行** | **S** | HTTPS | 零 | **英国国债收益率 5 / 10 / 20 年**（注明来源） |
+| **德国央行** | **S** | HTTPS | 零 | **德国国债收益率 1–30 年**（注明来源、不得改动） |
+| **OpenFIGI** | **S** | HTTPS | 零（每分钟 25 次） | **CUSIP / ISIN / SEDOL 换股票代码** |
+| **加拿大央行** | C | HTTPS | 零 | **加拿大国债收益率**（数据归 CanDeal，商用要授权） |
+| **瑞典央行** | C | HTTPS | 零（每分钟 5 次） | **瑞典 / 法 / 荷 / 挪 / 丹 / 芬国债收益率**（数据来自 Refinitiv） |
+| **芝加哥联储** | C | HTTPS | 零 | **金融条件指数 NFCI**（非商用，须署名） |
+| **克利夫兰联储** | C | HTTPS | 零 | **CPI / PCE 即时预测**（条款未找到） |
+| **IMF PortWatch** | C | HTTPS | 零 | **28 条航运要道每日通过船数**（条款未核实） |
 | 东财 push2 | C | HTTPS | 零 | 美股+港股 实时行情+全市场列表 |
 | 东财 push2his | C | HTTPS | 零 | 美股+港股 资金流（K线仅A股，不覆盖美股/港股） |
 | 东财 datacenter | C | HTTPS | 零 | 美股+港股 财报三表+GMAININDICATOR关键指标 |
 | 东财 search API | C | HTTPS | 零 | 全球股票搜索+secid映射 |
 | **Nasdaq** | **D** | HTTPS | 零 | 美股 **财报日历**（条款禁止自动抓取） |
 | Yahoo Finance | D | HTTPS | cookie+crumb(自动) | 美股+港股+其他市场 全品类（条款禁止自动抓取） |
-| 新浪财经 | C | HTTP | 零 | 美股+港股 行情、美股K线 |
-| 腾讯财经 | C | HTTPS | 零 | 美股+港股 行情 |
+| 新浪财经 | C | HTTP | 零 | 美股+港股 行情、美股K线、**9 个海外股指日线** |
+| 腾讯财经 | C | HTTPS | 零 | 美股+港股 行情、**港股 / 美股 / 指数日K** |
+| **同花顺** | C | HTTPS | 零 | **港股 / 美股 / 恒生系指数 日K与分钟线** |
 
 **级别含义**：**S**＝政府、央行数据及按政府开放授权发布的数据，可商用可再分发（部分要求注明来源）｜**B**＝主动公开的数据文件，商用需自行确认｜**C**＝需事先授权或条款未核实，仅个人研究｜**D**＝条款禁止未经许可的自动抓取，仅供个人学习研究、风险自负、不得商用或再分发。各级依据的条款原文见顶部「数据源合规分级」。
 
